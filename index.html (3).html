@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daicuonghsr — Học Vật Lý, Toán & Coding Đa Nhiệm</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- KaTeX for Math & Physics Formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* 3D Flashcard Flip Mechanics */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Custom sleek scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(182, 145, 80, 0.45);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(229, 197, 133, 0.75);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(229, 197, 133, 0.45); }
+            50% { box-shadow: 0 0 18px 4px rgba(229, 197, 133, 0.25); }
+        }
+        .jade-glow {
+            animation: pulseGlow 2.8s infinite;
+        }
+
+        /* ==================== STAR-RAIL CELESTIAL LANDING STYLES ==================== */
+        @keyframes slowSpinCW {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes slowSpinCCW {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .astrolabe-spin-cw {
+            transform-origin: 600px 337.5px;
+            animation: slowSpinCW 150s linear infinite;
+        }
+        .astrolabe-spin-ccw {
+            transform-origin: 600px 337.5px;
+            animation: slowSpinCCW 120s linear infinite;
+        }
+        .star-node-group {
+            cursor: pointer;
+            transition: filter 0.35s ease;
+            outline: none;
+        }
+        .star-node-group:hover,
+        .star-node-group:focus-visible {
+            filter: drop-shadow(0 0 20px rgba(235, 203, 139, 0.85));
+        }
+        .star-node-group:hover .node-outer-ring,
+        .star-node-group:focus-visible .node-outer-ring {
+            stroke: #FFF2CC;
+            stroke-width: 3;
+        }
+        .star-node-group:hover .node-sub-pill,
+        .star-node-group:focus-visible .node-sub-pill {
+            opacity: 1;
+        }
+        .node-sub-pill {
+            opacity: 0.88;
+            transition: opacity 0.3s ease;
+        }
+        .starrail-title-text {
+            font-family: 'JetBrains Mono', 'Inter', sans-serif;
+            font-weight: 800;
+            font-style: italic;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            paint-order: stroke fill;
+        }
+
+        /* ==================== FURBOBOPHYSICCOM HUB INTERACTIVE CONTOURS ==================== */
+        .furbobo-hit-area {
+            cursor: pointer;
+            transition: filter 0.25s ease, transform 0.25s ease;
+            outline: none;
+        }
+        .furbobo-hit-area .furbobo-contour-ring {
+            stroke: transparent;
+            stroke-width: 3.5;
+            fill: rgba(255, 255, 255, 0.001);
+            transition: stroke 0.25s ease, fill 0.25s ease;
+        }
+        .furbobo-hit-area:hover,
+        .furbobo-hit-area:focus-visible {
+            filter: drop-shadow(0 0 14px rgba(255, 196, 77, 0.85));
+        }
+        .furbobo-hit-area:hover .furbobo-contour-ring,
+        .furbobo-hit-area:focus-visible .furbobo-contour-ring {
+            stroke: #FFD166;
+            fill: rgba(255, 209, 102, 0.08);
+        }
+        .furbobo-comic-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            paint-order: stroke fill;
+            stroke: #1E2430;
+            stroke-linejoin: round;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-800 antialiased selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- ==================== OPENING SCREEN: HONKAI STAR RAIL CELESTIAL PORTAL ==================== -->
+    <section id="star-rail-landing" class="relative min-h-screen w-full bg-[#06070C] text-white flex flex-col justify-between overflow-hidden select-none">
+        <!-- Optional Custom Uploaded Map Background Layer -->
+        <img id="landing-custom-bg-img" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-80 pointer-events-none">
+
+        <!-- Top Floating Star-Rail HUD Bar -->
+        <div class="relative z-20 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3 sm:pt-4 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 bg-[#0B0C12]/85 backdrop-blur-md border border-amber-300/30 rounded-2xl px-3.5 py-2 shadow-lg">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#FFF2CC] via-[#D4AF37] to-[#6E5322] flex items-center justify-center text-slate-950 font-black shadow">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <div class="leading-tight">
+                    <div class="text-xs sm:text-sm font-black tracking-wider uppercase bg-gradient-to-r from-[#FFFDF7] via-[#F3DCA8] to-[#CFA968] bg-clip-text text-transparent">DAICUONGHSR • BẢN ĐỒ KHAI PHÁ</div>
+                    <div class="text-[10px] text-amber-200/75">Chạm vào biểu tượng nguyên tố để truy cập từng môn đại cương</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- VN Clock & Daily Check-in on Landing -->
+                <div class="flex items-center gap-2 bg-[#0B0C12]/85 backdrop-blur-md border border-amber-300/25 rounded-xl px-2.5 py-1.5 text-xs">
+                    <span id="landing-clock-time" class="hidden sm:inline font-mono-code font-bold text-amber-200">--:--:--</span>
+                    <button type="button" onclick="claimDailyCheckin()" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#F3DCA8] to-[#C89F56] hover:from-[#FFF2CC] hover:to-[#DFC187] text-slate-950 font-extrabold text-[11px] shadow transition flex items-center gap-1">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span id="landing-checkin-label">Điểm danh +60</span>
+                    </button>
+                </div>
+
+                <!-- Stellar Jade Wallet -->
+                <button type="button" onclick="openWarpShopModal('warp')" class="jade-glow flex items-center gap-2 bg-[#0B0C12]/90 hover:bg-[#171510] backdrop-blur-md border border-amber-300/45 rounded-xl px-3 py-1.5 transition" title="Mở Bước Nhảy Aeon Aha & Cửa Hàng">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L15.2 8.8L22 12L15.2 15.2L12 22L8.8 15.2L2 12L8.8 8.8L12 2Z" fill="#FDE68A" stroke="#B69150" stroke-width="1.3"/>
+                    </svg>
+                    <span id="landing-jade-count" class="text-xs sm:text-sm font-black text-amber-200 font-mono-code">160</span>
+                </button>
+
+                <!-- Account & Recovery Sync -->
+                <button type="button" onclick="openSyncModal()" class="px-3 py-2 rounded-xl bg-[#0B0C12]/90 hover:bg-[#161822] backdrop-blur-md border border-amber-300/30 text-amber-100 text-xs font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-astronaut text-amber-300"></i>
+                    <span id="landing-user-badge" class="max-w-[95px] truncate">Nhà Khai Phá</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Centerpiece Interactive Celestial Astrolabe Map -->
+        <div class="relative z-10 flex-1 flex items-center justify-center px-2 sm:px-4 py-1">
+            <div class="w-full max-w-6xl mx-auto">
+                <svg id="celestial-astrolabe-svg" viewBox="0 0 1200 675" class="w-full h-auto max-h-[81vh] overflow-visible drop-shadow-[0_0_38px_rgba(217,185,121,0.16)]" role="img" aria-label="Bản đồ chọn môn học Daicuonghsr">
+                    <defs>
+                        <radialGradient id="cosmicBgGlow" cx="50%" cy="48%" r="56%">
+                            <stop offset="0%" stop-color="#1E1A13" stop-opacity="0.65"/>
+                            <stop offset="55%" stop-color="#0B0C13" stop-opacity="0.48"/>
+                            <stop offset="100%" stop-color="#05060A" stop-opacity="0"/>
+                        </radialGradient>
+
+                        <linearGradient id="platinumGoldTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFFDF7"/>
+                            <stop offset="48%" stop-color="#F7E7C4"/>
+                            <stop offset="100%" stop-color="#CFA968"/>
+                        </linearGradient>
+
+                        <linearGradient id="imperialGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF6D6"/>
+                            <stop offset="32%" stop-color="#E6C687"/>
+                            <stop offset="68%" stop-color="#B08B49"/>
+                            <stop offset="100%" stop-color="#F5DFAC"/>
+                        </linearGradient>
+
+                        <linearGradient id="imperialGoldVert" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF8E2"/>
+                            <stop offset="50%" stop-color="#D9B672"/>
+                            <stop offset="100%" stop-color="#8C6B32"/>
+                        </linearGradient>
+
+                        <linearGradient id="shadowGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#B59150"/>
+                            <stop offset="100%" stop-color="#5E4620"/>
+                        </linearGradient>
+
+                        <radialGradient id="imperialCoreGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FFF9E6"/>
+                            <stop offset="45%" stop-color="#E5C37E"/>
+                            <stop offset="100%" stop-color="#8A6B36" stop-opacity="0.1"/>
+                        </radialGradient>
+
+                        <linearGradient id="antiqueGoldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#EAD4A6" stop-opacity="0.92"/>
+                            <stop offset="50%" stop-color="#8A7248" stop-opacity="0.68"/>
+                            <stop offset="100%" stop-color="#DFC187" stop-opacity="0.92"/>
+                        </linearGradient>
+
+                        <radialGradient id="medallionFill" cx="50%" cy="40%" r="62%">
+                            <stop offset="0%" stop-color="#191715" stop-opacity="0.97"/>
+                            <stop offset="72%" stop-color="#0A0B10" stop-opacity="0.99"/>
+                            <stop offset="100%" stop-color="#050609" stop-opacity="1"/>
+                        </radialGradient>
+
+                        <filter id="platinumGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.98"/>
+                            <feDropShadow dx="0" dy="0" stdDeviation="6.5" flood-color="#E5C17B" flood-opacity="0.45"/>
+                        </filter>
+                    </defs>
+
+                    <rect x="0" y="0" width="1200" height="675" fill="url(#cosmicBgGlow)"/>
+
+                    <g fill="#F3DCA8" opacity="0.65">
+                        <circle cx="95" cy="90" r="1.5"/><circle cx="240" cy="65" r="1.2"/><circle cx="380" cy="115" r="1.8"/>
+                        <circle cx="840" cy="80" r="1.5"/><circle cx="990" cy="70" r="1.2"/><circle cx="1115" cy="130" r="1.7"/>
+                        <circle cx="70" cy="480" r="1.4"/><circle cx="145" cy="610" r="1.8"/><circle cx="420" cy="625" r="1.3"/>
+                        <circle cx="790" cy="615" r="1.6"/><circle cx="1095" cy="520" r="1.5"/><circle cx="940" cy="590" r="1.2"/>
+                    </g>
+
+                    <g opacity="0.65">
+                        <circle cx="600" cy="337.5" r="475" fill="none" stroke="url(#antiqueGoldRing)" stroke-width="2"/>
+                        <circle cx="600" cy="337.5" r="462" fill="none" stroke="#8C7A5B" stroke-width="0.9" stroke-dasharray="6 6"/>
+                        <circle cx="600" cy="337.5" r="365" fill="none" stroke="url(#antiqueGoldRing)" stroke-width="1.3"/>
+                        <circle cx="600" cy="337.5" r="265" fill="none" stroke="#8C7A5B" stroke-width="0.9" stroke-dasharray="3 8"/>
+                    </g>
+
+                    <g class="astrolabe-spin-cw" opacity="0.32" stroke="#C8B48E" stroke-width="0.9">
+                        <line x1="600" y1="-130" x2="600" y2="805"/>
+                        <line x1="130" y1="337.5" x2="1070" y2="337.5"/>
+                        <line x1="265" y1="5" x2="935" y2="670"/>
+                        <line x1="935" y1="5" x2="265" y2="670"/>
+                        <circle cx="600" cy="337.5" r="415" fill="none" stroke-dasharray="2 14"/>
+                    </g>
+
+                    <path d="M 295 345 Q 600 565 905 345 Q 600 618 295 345 Z" fill="url(#antiqueGoldRing)" opacity="0.46"/>
+                    <path d="M 295 345 Q 600 565 905 345" fill="none" stroke="#E5CFA3" stroke-width="1.6" opacity="0.75"/>
+                    <path d="M 600 548 L 606 568 L 600 595 L 594 568 Z" fill="#E5CFA3" opacity="0.85"/>
+
+                    <!-- NODE 1 (LEFT): GENERAL PHYSICS -->
+                    <g class="star-node-group" onclick="enterSubjectPortal('physics')" onkeydown="if(event.key==='Enter')enterSubjectPortal('physics')" tabindex="0" role="button" aria-label="Mở môn General Physics - Vật Lý Đại Cương">
+                        <circle class="node-outer-ring" cx="175" cy="232" r="70" fill="url(#medallionFill)" stroke="url(#imperialGoldGrad)" stroke-width="2.3"/>
+                        <circle cx="175" cy="232" r="62" fill="none" stroke="#9C804E" stroke-width="1" stroke-dasharray="3 3"/>
+                        <circle cx="175" cy="232" r="55" fill="none" stroke="#C8A86B" stroke-width="1.2"/>
+                        <g stroke="#B89658" stroke-width="1" opacity="0.72">
+                            <line x1="175" y1="162" x2="175" y2="174"/><line x1="175" y1="290" x2="175" y2="302"/>
+                            <line x1="105" y1="232" x2="117" y2="232"/><line x1="233" y1="232" x2="245" y2="232"/>
+                        </g>
+                        <circle cx="116" cy="190" r="6" fill="#141312" stroke="#EAD4A6" stroke-width="1.3"/>
+                        <circle cx="236" cy="272" r="5" fill="#141312" stroke="#EAD4A6" stroke-width="1.3"/>
+
+                        <g transform="translate(175,232)" stroke-linejoin="round" stroke-linecap="round">
+                            <circle cx="0" cy="0" r="46" fill="none" stroke="#7A6238" stroke-width="0.9" stroke-dasharray="2 4"/>
+                            <path d="M -16 -27 L 0 -43 L 16 -27 L 12 -23 L 0 -35 L -12 -23 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="0.95"/>
+                            <path d="M -11 -18 L 0 -29 L 11 -18 L 8.5 -15.5 L 2.2 -21.8 L 2.2 -10 L -2.2 -10 L -2.2 -21.8 L -8.5 -15.5 Z" fill="url(#imperialGoldVert)" stroke="#0B0C11" stroke-width="0.9"/>
+                            <path d="M -16 27 L 0 43 L 16 27 L 12 23 L 0 35 L -12 23 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="0.95"/>
+                            <path d="M -11 18 L 0 29 L 11 18 L 8.5 15.5 L 2.2 21.8 L 2.2 10 L -2.2 10 L -2.2 21.8 L -8.5 15.5 Z" fill="url(#imperialGoldVert)" stroke="#0B0C11" stroke-width="0.9"/>
+                            <rect x="-44" y="-2.4" width="30" height="4.8" rx="2.2" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="0.9"/>
+                            <path d="M -33 -14 C -21 -8 -21 8 -33 14 L -29 16 C -16 9 -16 -9 -29 -16 Z" fill="url(#imperialGoldVert)" stroke="#0B0C11" stroke-width="0.9"/>
+                            <rect x="14" y="-2.4" width="30" height="4.8" rx="2.2" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="0.9"/>
+                            <path d="M 33 -14 C 21 -8 21 8 33 14 L 29 16 C 16 9 16 -9 29 -16 Z" fill="url(#imperialGoldVert)" stroke="#0B0C11" stroke-width="0.9"/>
+                            <polygon points="-29,29 -27,20 -9,2 -2,9 -20,27" fill="url(#shadowGoldGrad)" stroke="#0B0C11" stroke-width="0.95"/>
+                            <path d="M 3 -9 L 13 -19 L 9 -23 L 13 -27 L 19 -21 L 27 -29 L 31 -25 L 23 -17 L 29 -11 L 25 -7 L 21 -11 L 11 -1 Z" fill="url(#imperialGoldVert)" stroke="#0B0C11" stroke-width="0.95"/>
+                            <path d="M -31 -31 L -26 -33 L -19 -26 L -15 -30 L -11 -26 L -15 -22 L -7 -14 L -4 -12 L 24 16 L 29 29 L 16 24 L -12 -4 L -14 -7 L -22 -15 L -26 -11 L -30 -15 L -26 -19 L -33 -26 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="1.05"/>
+                            <line x1="-14" y1="-14" x2="21" y2="21" stroke="#0B0C11" stroke-width="1"/>
+                        </g>
+
+                        <text x="175" y="338" text-anchor="middle" class="starrail-title-text" font-size="23" fill="url(#platinumGoldTextGrad)" stroke="#090A0F" stroke-width="3.8" filter="url(#platinumGlow)">
+                            GENERAL PHYSICS
+                        </text>
+                        <g class="node-sub-pill">
+                            <rect x="64" y="350" width="222" height="22" rx="11" fill="rgba(9,10,15,0.92)" stroke="rgba(229,197,133,0.5)" stroke-width="1"/>
+                            <text x="175" y="365" text-anchor="middle" fill="#EAD4A6" font-size="10.5" font-weight="700">Hệ Vật Lý • Lý Thuyết, Quiz, 3D &amp; Mô Phỏng</text>
+                        </g>
+                    </g>
+
+                    <!-- NODE 2 (CENTER): MATHEMATICS -->
+                    <g class="star-node-group" onclick="enterSubjectPortal('math')" onkeydown="if(event.key==='Enter')enterSubjectPortal('math')" tabindex="0" role="button" aria-label="Mở môn Mathematics - Toán Đại Cương">
+                        <circle class="node-outer-ring" cx="600" cy="352" r="82" fill="url(#medallionFill)" stroke="url(#imperialGoldGrad)" stroke-width="2.5"/>
+                        <circle cx="600" cy="352" r="73" fill="none" stroke="#9C804E" stroke-width="1" stroke-dasharray="4 3"/>
+                        <circle cx="600" cy="352" r="65" fill="none" stroke="#C8A86B" stroke-width="1.2"/>
+                        <g stroke="#B89658" stroke-width="1.1" opacity="0.75">
+                            <line x1="600" y1="270" x2="600" y2="283"/><line x1="600" y1="421" x2="600" y2="434"/>
+                            <line x1="518" y1="352" x2="531" y2="352"/><line x1="669" y1="352" x2="682" y2="352"/>
+                        </g>
+                        <circle cx="528" cy="310" r="7" fill="#141312" stroke="#EAD4A6" stroke-width="1.3"/>
+                        <circle cx="672" cy="386" r="6" fill="#141312" stroke="#EAD4A6" stroke-width="1.3"/>
+
+                        <g transform="translate(600,352)" stroke-linejoin="round" stroke-linecap="round">
+                            <circle cx="0" cy="0" r="52" fill="none" stroke="#7A6238" stroke-width="0.9" stroke-dasharray="2 4"/>
+                            <path d="M -25 44 C -12 42 -6 36 -5 24 L -5 6 L -9 2 L 0 6 L 9 2 L 5 6 L 5 24 C 6 36 12 42 25 44 Z" fill="url(#imperialGoldVert)" stroke="#0B0C11" stroke-width="1.05"/>
+                            <path d="M -3 1 C -7 -10 -8 -24 -5 -35 C -3 -26 -3 -18 -2 -14 C -2 -28 -2 -41 0 -49 C 2 -41 2 -28 2 -14 C 3 -18 3 -26 5 -35 C 8 -24 7 -10 3 1 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="0.95"/>
+                            <path d="M -6 -2 C -14 -9 -21 -20 -23 -32 C -15 -24 -9 -14 -4 -4 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="0.9"/>
+                            <path d="M 6 -2 C 14 -9 21 -20 23 -32 C 15 -24 9 -14 4 -4 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="0.9"/>
+                            <path d="M -8 3 C -18 1 -30 -4 -39 -12 C -31 -12 -23 -9 -18 -7 C -26 -13 -32 -19 -36 -25 C -27 -21 -19 -14 -14 -10 C -19 -16 -22 -22 -24 -27 C -16 -20 -10 -10 -6 1 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="0.95"/>
+                            <path d="M 8 3 C 18 1 30 -4 39 -12 C 31 -12 23 -9 18 -7 C 26 -13 32 -19 36 -25 C 27 -21 19 -14 14 -10 C 19 -16 22 -22 24 -27 C 16 -20 10 -10 6 1 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="0.95"/>
+                            <path d="M -8 7 C -21 4 -36 3 -47 6 C -41 10 -34 11 -28 11 C -35 13 -41 15 -45 18 C -33 19 -19 16 -8 11 Z" fill="url(#imperialGoldVert)" stroke="#0B0C11" stroke-width="0.95"/>
+                            <path d="M 8 7 C 21 4 36 3 47 6 C 41 10 34 11 28 11 C 35 13 41 15 45 18 C 33 19 19 16 8 11 Z" fill="url(#imperialGoldVert)" stroke="#0B0C11" stroke-width="0.95"/>
+                            <path d="M -8 14 C -15 16 -22 22 -25 30 C -17 27 -11 21 -6 15 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="0.9"/>
+                            <polygon points="-28,31 -24,35 -28,40 -32,35" fill="#FFF6D6" stroke="#0B0C11" stroke-width="0.85"/>
+                            <path d="M 8 14 C 15 16 22 22 25 30 C 17 27 11 21 6 15 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="0.9"/>
+                            <polygon points="28,31 32,35 28,40 24,35" fill="#FFF6D6" stroke="#0B0C11" stroke-width="0.85"/>
+                        </g>
+
+                        <text x="600" y="470" text-anchor="middle" class="starrail-title-text" font-size="25" fill="url(#platinumGoldTextGrad)" stroke="#090A0F" stroke-width="3.8" filter="url(#platinumGlow)">
+                            MATHEMATICS
+                        </text>
+                        <g class="node-sub-pill">
+                            <rect x="485" y="482" width="230" height="22" rx="11" fill="rgba(9,10,15,0.92)" stroke="rgba(229,197,133,0.55)" stroke-width="1"/>
+                            <text x="600" y="497" text-anchor="middle" fill="#EAD4A6" font-size="10.5" font-weight="700">Hệ Số Ảo • Lý Thuyết, Quiz, 3D &amp; Đồ Thị</text>
+                        </g>
+                    </g>
+
+                    <!-- NODE 3 (RIGHT): PYTHON -->
+                    <g class="star-node-group" onclick="enterSubjectPortal('python')" onkeydown="if(event.key==='Enter')enterSubjectPortal('python')" tabindex="0" role="button" aria-label="Mở môn Python và Luyện Coding">
+                        <circle class="node-outer-ring" cx="1025" cy="216" r="70" fill="url(#medallionFill)" stroke="url(#imperialGoldGrad)" stroke-width="2.3"/>
+                        <circle cx="1025" cy="216" r="62" fill="none" stroke="#9C804E" stroke-width="1" stroke-dasharray="3 3"/>
+                        <circle cx="1025" cy="216" r="55" fill="none" stroke="#C8A86B" stroke-width="1.2"/>
+                        <g stroke="#B89658" stroke-width="1" opacity="0.72">
+                            <line x1="1025" y1="146" x2="1025" y2="158"/><line x1="1025" y1="274" x2="1025" y2="286"/>
+                            <line x1="955" y1="216" x2="967" y2="216"/><line x1="1083" y1="216" x2="1095" y2="216"/>
+                        </g>
+                        <circle cx="1086" cy="184" r="6.5" fill="#141312" stroke="#EAD4A6" stroke-width="1.3"/>
+                        <circle cx="964" cy="246" r="5" fill="#141312" stroke="#EAD4A6" stroke-width="1.3"/>
+
+                        <g transform="translate(1025,216)" stroke-linejoin="round" stroke-linecap="round">
+                            <circle cx="0" cy="0" r="46" fill="none" stroke="#7A6238" stroke-width="0.9" stroke-dasharray="2 4"/>
+                            <circle cx="0" cy="0" r="14" fill="none" stroke="url(#imperialGoldGrad)" stroke-width="4.4"/>
+                            <circle cx="0" cy="0" r="14" fill="none" stroke="#0B0C11" stroke-width="0.9"/>
+                            <path d="M -1.5 -46 C -4 -33 -10 -26 -19 -20 C -29 -12 -32 4 -23 17 C -17 25 -8 29 -2.5 32 L -2.5 23 C -9 20 -15 15 -18 8 C -22 -2 -18 -12 -9 -17 C -5 -19 -2.5 -21 -1.5 -24 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="1.05"/>
+                            <path d="M 2.5 -32 C 8 -29 17 -25 23 -17 C 32 -4 29 12 19 20 C 10 26 4 33 1.5 46 L 1.5 24 C 2.5 21 5 19 9 17 C 18 12 22 2 18 -8 C 15 -15 9 -20 2.5 -23 Z" fill="url(#imperialGoldGrad)" stroke="#0B0C11" stroke-width="1.05"/>
+                            <path d="M -1.8 -46 L 1.8 -34 L 1.8 46 L -1.8 34 Z" fill="#FFF8E2" stroke="#0B0C11" stroke-width="0.95"/>
+                        </g>
+
+                        <text x="1025" y="322" text-anchor="middle" class="starrail-title-text" font-size="24" fill="url(#platinumGoldTextGrad)" stroke="#090A0F" stroke-width="3.8" filter="url(#platinumGlow)">
+                            PYTHON
+                        </text>
+                        <g class="node-sub-pill">
+                            <rect x="924" y="334" width="202" height="22" rx="11" fill="rgba(9,10,15,0.92)" stroke="rgba(229,197,133,0.5)" stroke-width="1"/>
+                            <text x="1025" y="349" text-anchor="middle" fill="#EAD4A6" font-size="10.5" font-weight="700">Hệ Lượng Tử • Python &amp; C/C++</text>
+                        </g>
+                    </g>
+
+                    <!-- NODE 4 (INNER RIGHT): WARP -->
+                    <g class="star-node-group" onclick="openWarpShopModal('warp')" onkeydown="if(event.key==='Enter')openWarpShopModal('warp')" tabindex="0" role="button" aria-label="Mở Khu Vực Cầu Nguyện Bước Nhảy Aeon Aha">
+                        <circle class="node-outer-ring" cx="788" cy="268" r="60" fill="url(#medallionFill)" stroke="url(#imperialGoldGrad)" stroke-width="2.1"/>
+                        <circle cx="788" cy="268" r="52" fill="none" stroke="#9C804E" stroke-width="1" stroke-dasharray="3 3"/>
+                        <circle cx="788" cy="268" r="46" fill="none" stroke="#C8A86B" stroke-width="1.1"/>
+
+                        <g transform="translate(788,268)" stroke-linejoin="round" stroke-linecap="round">
+                            <circle cx="0" cy="0" r="34" fill="none" stroke="#8C7142" stroke-width="1" stroke-dasharray="4 3"/>
+                            <circle cx="0" cy="0" r="22" fill="none" stroke="#C8A86B" stroke-width="1.2"/>
+                            <polygon points="-19,-19 -4,-6 0,0 -6,-4" fill="#E6C687"/>
+                            <polygon points="19,-19 6,-4 0,0 4,-6" fill="#B08B49"/>
+                            <polygon points="19,19 4,6 0,0 6,4" fill="#E6C687"/>
+                            <polygon points="-19,19 -6,4 0,0 -4,6" fill="#B08B49"/>
+                            <polygon points="0,-42 -6.5,-6.5 0,0" fill="#FFF8E2" stroke="#0B0C11" stroke-width="0.7"/>
+                            <polygon points="0,-42 6.5,-6.5 0,0" fill="#B69150" stroke="#0B0C11" stroke-width="0.7"/>
+                            <polygon points="0,42 6.5,6.5 0,0" fill="#FFF8E2" stroke="#0B0C11" stroke-width="0.7"/>
+                            <polygon points="0,42 -6.5,6.5 0,0" fill="#B69150" stroke="#0B0C11" stroke-width="0.7"/>
+                            <polygon points="42,0 6.5,-6.5 0,0" fill="#FFF8E2" stroke="#0B0C11" stroke-width="0.7"/>
+                            <polygon points="42,0 6.5,6.5 0,0" fill="#B69150" stroke="#0B0C11" stroke-width="0.7"/>
+                            <polygon points="-42,0 -6.5,6.5 0,0" fill="#FFF8E2" stroke="#0B0C11" stroke-width="0.7"/>
+                            <polygon points="-42,0 -6.5,-6.5 0,0" fill="#B69150" stroke="#0B0C11" stroke-width="0.7"/>
+                            <circle cx="0" cy="0" r="4.5" fill="#0B0C11" stroke="#FFF2CC" stroke-width="1.2"/>
+                            <circle cx="0" cy="0" r="1.8" fill="#FFF8E2"/>
+                            <polygon points="-22,-24 -20.5,-20.5 -17,-19 -20.5,-17.5 -22,-14 -23.5,-17.5 -27,-19 -23.5,-20.5" fill="#FFF6D6"/>
+                            <polygon points="23,21 24.2,23.8 27,25 24.2,26.2 23,29 21.8,26.2 19,25 21.8,23.8" fill="#EAD4A6"/>
+                        </g>
+
+                        <text x="788" y="345" text-anchor="middle" class="starrail-title-text" font-size="13.5" fill="url(#platinumGoldTextGrad)" stroke="#090A0F" stroke-width="3" filter="url(#platinumGlow)">
+                            WARP • CẦU NGUYỆN
+                        </text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Bottom Quick Portal Strip on Landing Screen -->
+        <div class="relative z-20 max-w-5xl w-full mx-auto px-3 sm:px-6 pb-3 sm:pb-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            <button type="button" onclick="enterSubjectPortal('physics')" class="px-3.5 py-2 rounded-xl bg-[#0B0C12]/90 hover:bg-[#191610] border border-amber-300/35 text-xs font-bold text-amber-100 transition flex items-center gap-2 shadow">
+                <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+                <span>General Physics (Hệ Vật Lý)</span>
+            </button>
+            <button type="button" onclick="enterSubjectPortal('math')" class="px-3.5 py-2 rounded-xl bg-[#0B0C12]/90 hover:bg-[#191610] border border-amber-300/35 text-xs font-bold text-amber-100 transition flex items-center gap-2 shadow">
+                <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+                <span>Mathematics (Hệ Số Ảo)</span>
+            </button>
+            <button type="button" onclick="enterSubjectPortal('python')" class="px-3.5 py-2 rounded-xl bg-[#0B0C12]/90 hover:bg-[#191610] border border-amber-300/35 text-xs font-bold text-amber-100 transition flex items-center gap-2 shadow">
+                <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+                <span>Python &amp; Coding (Hệ Lượng Tử)</span>
+            </button>
+            <button type="button" onclick="openWarpShopModal('warp')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#2A2213] to-[#14110B] hover:from-[#3A2E19] hover:to-[#1E1910] border border-amber-300/50 text-xs font-extrabold text-amber-200 transition flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-star text-amber-300"></i>
+                <span>Cầu Nguyện (Warp)</span>
+            </button>
+            <label class="cursor-pointer px-3 py-2 rounded-xl bg-[#0B0C12]/80 hover:bg-[#151722] border border-slate-700 text-[11px] font-semibold text-slate-300 transition flex items-center gap-1.5" title="Tùy chọn: Tải ảnh nền bản đồ riêng của bạn">
+                <i class="fa-regular fa-image text-amber-300"></i>
+                <span class="hidden sm:inline">Đổi nền bản đồ</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handleLandingBgUpload(event)">
+            </label>
+        </div>
+    </section>
+
+    <!-- ==================== FURBOBOPHYSICCOM HUB (GENERAL PHYSICS GATEWAY) ==================== -->
+    <script>
+        // Pre-define image load & fallback handlers before <img> is parsed
+        window.handleFurboboImgLoaded = function() {
+            var imgEl = document.getElementById('furbobo-real-artwork');
+            var setupBar = document.getElementById('furbobo-img-setup-bar');
+            if (imgEl) imgEl.classList.remove('hidden');
+            if (setupBar) setupBar.classList.add('hidden');
+        };
+        window.handleFurboboImgFallback = function() {
+            var imgEl = document.getElementById('furbobo-real-artwork');
+            var setupBar = document.getElementById('furbobo-img-setup-bar');
+            var hasSavedArtwork = false;
+            try {
+                var raw = localStorage.getItem('DAICUONGHSR_STATE_V4');
+                if (raw) {
+                    var parsed = JSON.parse(raw);
+                    hasSavedArtwork = Boolean(parsed && parsed.furboboHubImg);
+                }
+            } catch (e) {}
+            if (imgEl && !hasSavedArtwork) {
+                imgEl.classList.add('hidden');
+            }
+            if (setupBar && !hasSavedArtwork) {
+                setupBar.classList.remove('hidden');
+            }
+        };
+    </script>
+    <section id="furbobo-physics-hub" class="hidden fixed inset-0 z-30 bg-[#1B2230] flex items-center justify-center overflow-hidden select-none">
+        <!-- Layer 0 (z-0): Immediate Architectural Scene Backdrop (Guarantees zero blank screen in preview) -->
+        <svg id="furbobo-fallback-scene-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 z-0 w-full h-full block pointer-events-none" aria-hidden="true">
+            <defs>
+                <linearGradient id="fbWallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#8FA3BD"/>
+                    <stop offset="55%" stop-color="#BCCADB"/>
+                    <stop offset="100%" stop-color="#76879E"/>
+                </linearGradient>
+                <linearGradient id="fbFloorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#6B7A8F"/>
+                    <stop offset="100%" stop-color="#4A5568"/>
+                </linearGradient>
+                <linearGradient id="fbDeskGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#374151"/>
+                    <stop offset="100%" stop-color="#1F2937"/>
+                </linearGradient>
+                <linearGradient id="fbTvBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#E5E7EB"/>
+                    <stop offset="60%" stop-color="#9CA3AF"/>
+                    <stop offset="100%" stop-color="#6B7280"/>
+                </linearGradient>
+                <linearGradient id="fbTvScreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7CC4E8"/>
+                    <stop offset="100%" stop-color="#4A90B8"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Office Room Walls, Ceiling & Floor -->
+            <rect x="0" y="0" width="1200" height="470" fill="url(#fbWallGrad)"/>
+            <polygon points="0,0 1200,0 960,145 240,145" fill="#9CB0C9" stroke="#7E93AD" stroke-width="1.5"/>
+            <g stroke="#7E93AD" stroke-width="1" opacity="0.55">
+                <line x1="420" y1="0" x2="450" y2="145"/><line x1="600" y1="0" x2="600" y2="145"/><line x1="780" y1="0" x2="750" y2="145"/>
+                <line x1="120" y1="72" x2="1080" y2="72"/>
+            </g>
+            <rect x="240" y="145" width="720" height="290" fill="#B5C4D6"/>
+            <rect x="0" y="425" width="1200" height="120" fill="url(#fbFloorGrad)"/>
+
+            <!-- Back Doors, Star-Rail Poster & Couch -->
+            <rect x="190" y="160" width="135" height="265" rx="4" fill="#2B3D5B" stroke="#E2E8F0" stroke-width="5"/>
+            <rect x="395" y="175" width="115" height="250" rx="4" fill="#475569" stroke="#CBD5E1" stroke-width="4"/>
+            <rect x="535" y="182" width="185" height="92" rx="4" fill="#1E1B4B" stroke="#F8FAFC" stroke-width="3"/>
+            <polygon points="550,248 630,202 705,222 620,256" fill="#F59E0B"/>
+            <circle cx="660" cy="212" r="14" fill="#38BDF8" opacity="0.8"/>
+            <rect x="545" y="345" width="155" height="58" rx="10" fill="#D98A4E" stroke="#7C4A21" stroke-width="2"/>
+
+            <!-- Three Furbo Agents in Background (Blue, Purple, Red) -->
+            <g transform="translate(435, 345)">
+                <ellipse cx="0" cy="68" rx="34" ry="10" fill="rgba(15,23,42,0.35)"/>
+                <rect x="-24" y="0" width="48" height="62" rx="16" fill="#2563EB" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="0" cy="-22" r="28" fill="#8D7B68" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="-24,-40 -14,-58 -4,-42" fill="#6D5D4B" stroke="#1E293B" stroke-width="2"/>
+                <polygon points="24,-40 14,-58 4,-42" fill="#6D5D4B" stroke="#1E293B" stroke-width="2"/>
+                <rect x="-22" y="-32" width="44" height="14" rx="6" fill="#38BDF8" stroke="#1E293B" stroke-width="2"/>
+            </g>
+            <g transform="translate(555, 345)">
+                <ellipse cx="0" cy="66" rx="32" ry="9" fill="rgba(15,23,42,0.35)"/>
+                <rect x="-22" y="2" width="44" height="58" rx="15" fill="#7C3AED" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="0" cy="-20" r="26" fill="#8D7B68" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="-22,-38 -12,-55 -3,-40" fill="#6D5D4B" stroke="#1E293B" stroke-width="2"/>
+                <polygon points="22,-38 12,-55 3,-40" fill="#6D5D4B" stroke="#1E293B" stroke-width="2"/>
+            </g>
+            <g transform="translate(695, 345)">
+                <ellipse cx="0" cy="66" rx="32" ry="9" fill="rgba(15,23,42,0.35)"/>
+                <rect x="-22" y="2" width="44" height="58" rx="15" fill="#DC2626" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="0" cy="-20" r="26" fill="#8D7B68" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="-22,-38 -12,-55 -3,-40" fill="#6D5D4B" stroke="#1E293B" stroke-width="2"/>
+                <polygon points="22,-38 12,-55 3,-40" fill="#6D5D4B" stroke="#1E293B" stroke-width="2"/>
+            </g>
+
+            <!-- Foreground Desk Surface -->
+            <polygon points="0,475 1200,435 1200,675 0,675" fill="url(#fbDeskGrad)"/>
+            <line x1="0" y1="475" x2="1200" y2="435" stroke="#4B5563" stroke-width="3"/>
+
+            <!-- Left Desk Items: Stack of Papers, Pencil Cup & Trash Can -->
+            <polygon points="35,515 215,495 255,545 65,575" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+            <polygon points="35,532 215,512 255,562 65,592" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+            <rect x="255" y="385" width="52" height="72" rx="8" fill="#60A5FA" stroke="#1E293B" stroke-width="2.5"/>
+            <line x1="268" y1="385" x2="255" y2="335" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+            <line x1="282" y1="385" x2="285" y2="330" stroke="#3B82F6" stroke-width="5" stroke-linecap="round"/>
+            <line x1="295" y1="385" x2="312" y2="338" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="105,435 165,435 156,525 114,525" fill="#94A3B8" stroke="#334155" stroke-width="2.5"/>
+            <ellipse cx="135" cy="435" rx="32" ry="9" fill="#CBD5E1" stroke="#334155" stroke-width="2.5"/>
+
+            <!-- Center-Left Tablet ("Theories and Flashcards") -->
+            <polygon points="355,496 680,520 622,646 244,615" fill="#F59E0B" stroke="#1E293B" stroke-width="3.5"/>
+            <polygon points="362,504 664,526 612,634 262,606" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+            <polygon points="365,507 505,517 472,621 267,604" fill="#FB923C"/>
+            <g transform="translate(384, 464)">
+                <circle cx="0" cy="0" r="27" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                <path d="M -10 24 L 0 36 L 10 24 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="-11" y="-11" width="22" height="22" rx="4" fill="#EA580C"/>
+                <line x1="0" y1="-11" x2="0" y2="11" stroke="#FFFFFF" stroke-width="2.5"/>
+                <line x1="-11" y1="0" x2="11" y2="0" stroke="#FFFFFF" stroke-width="2.5"/>
+                <text x="36" y="8" class="furbobo-comic-text" font-size="25" stroke-width="5" fill="#FFFFFF">Theories and Flashcards</text>
+            </g>
+
+            <!-- Right Giant Cat-Eared CRT Monitor ("General Physics Revision") -->
+            <polygon points="782,142 802,88 852,122" fill="#F59E0B" stroke="#1E293B" stroke-width="3"/>
+            <polygon points="955,84 982,28 1042,70" fill="#6B7280" stroke="#1E293B" stroke-width="3"/>
+            <polygon points="718,168 1134,58 1172,442 808,412" fill="url(#fbTvBodyGrad)" stroke="#1E293B" stroke-width="3.5"/>
+            <polygon points="755,192 1046,116 1072,386 832,374" fill="url(#fbTvScreenGrad)" stroke="#1E293B" stroke-width="3"/>
+            <!-- Inside TV Mystery Card -->
+            <g transform="rotate(-11 925 255)">
+                <rect x="825" y="168" width="195" height="175" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="835" y="182" width="175" height="72" rx="6" fill="#1E3A8A"/>
+                <ellipse cx="922" cy="215" rx="22" ry="26" fill="#FBBF24"/>
+                <rect x="872" y="244" width="102" height="18" rx="9" fill="#D97706"/>
+                <text x="923" y="256" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="800">To Be Investigated</text>
+                <text x="838" y="278" fill="#334155" font-size="10" font-weight="700">President, I'm getting a whiff</text>
+                <text x="838" y="292" fill="#334155" font-size="10" font-weight="700">of a major scoop from this ...</text>
+                <rect x="835" y="314" width="175" height="22" rx="6" fill="#F43F5E"/>
+                <text x="846" y="329" fill="#FFFFFF" font-size="10.5" font-weight="800">Mystery Corner</text>
+                <text x="998" y="329" text-anchor="end" fill="#FFFFFF" font-size="11" font-weight="900">x4</text>
+            </g>
+            <!-- General Physics Revision Badge & Title -->
+            <g transform="translate(815, 144)">
+                <circle cx="0" cy="0" r="27" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                <path d="M -10 24 L 0 36 L 10 24 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="-12" y="-9" width="24" height="18" rx="4" fill="#EA580C"/>
+                <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+                <text x="34" y="6" transform="rotate(-10)" class="furbobo-comic-text" font-size="27" stroke-width="5.5" fill="#FFFFFF">General Physics Revision</text>
+            </g>
+
+            <!-- Bottom-Right Sleeping Raccoon Furbo, Speech Bubble & Bag ("Learning Resources and Simulator") -->
+            <polygon points="1075,355 1195,375 1195,635 1038,595" fill="#B09A7E" stroke="#1E293B" stroke-width="3"/>
+            <g transform="translate(796, 422)">
+                <circle cx="0" cy="0" r="34" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
+                <polygon points="30,-10 56,-22 33,8" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
+                <circle cx="-12" cy="0" r="3.5" fill="#FFFFFF"/><circle cx="0" cy="0" r="3.5" fill="#FFFFFF"/><circle cx="12" cy="0" r="3.5" fill="#FFFFFF"/>
+            </g>
+            <g transform="translate(902, 558)">
+                <ellipse cx="0" cy="8" rx="68" ry="38" fill="#4B5563" stroke="#1E293B" stroke-width="3"/>
+                <circle cx="-36" cy="4" r="32" fill="#6B7280" stroke="#1E293B" stroke-width="3"/>
+                <circle cx="-48" cy="24" r="11" fill="#FBBF24" stroke="#1E293B" stroke-width="2.5"/>
+            </g>
+            <g transform="translate(888, 466)">
+                <circle cx="0" cy="0" r="27" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+                <path d="M -10 24 L 0 36 L 10 24 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="0" cy="0" r="13" fill="#EA580C"/>
+                <circle cx="0" cy="0" r="6" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+                <text x="34" y="-2" class="furbobo-comic-text" font-size="22" stroke-width="4.8" fill="#FFFFFF">Learning Resources</text>
+                <text x="34" y="23" class="furbobo-comic-text" font-size="22" stroke-width="4.8" fill="#FFFFFF">and Simulator</text>
+            </g>
+
+            <!-- Top-Left Header Banner & Bear Shield -->
+            <g transform="translate(24, 24)">
+                <rect x="0" y="6" width="235" height="32" rx="16" fill="rgba(30,41,59,0.72)"/>
+                <rect x="8" y="4" width="36" height="32" rx="8" fill="#FDE68A" stroke="#1E293B" stroke-width="2"/>
+                <text x="52" y="27" fill="#FFFFFF" font-size="16" font-weight="800">FurboboPhysiccom</text>
+
+                <!-- Orange Bear Shield -->
+                <path d="M 8 62 C 8 52 18 48 38 48 C 58 48 68 52 68 62 L 72 108 C 72 122 58 128 38 128 C 18 128 4 122 4 108 Z" fill="#EE9B27" stroke="#FFFFFF" stroke-width="3"/>
+                <text x="38" y="72" text-anchor="middle" class="furbobo-comic-text" font-size="13" stroke-width="3.2" fill="#FFFFFF">Furbo Progress</text>
+
+                <!-- Daily Furbostreak Pill -->
+                <rect x="108" y="64" width="185" height="62" rx="10" fill="rgba(30,41,59,0.75)"/>
+                <text x="158" y="79" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">Daily Furbostreak</text>
+                <text x="158" y="91" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">Accumulation</text>
+            </g>
+
+            <!-- Top-Right White X Icon -->
+            <polygon points="1150,24 1169,43 1188,24 1194,30 1175,49 1194,68 1188,74 1169,55 1150,74 1144,68 1163,49 1144,30" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+        </svg>
+
+        <!-- Layer 1 (z-10): 1:1 Original Artwork Layer (Covers fallback SVG completely once loaded) -->
+        <img id="furbobo-real-artwork" src="furbobo-physiccom.jpg" alt="Giao diện FurboboPhysiccom" onload="window.handleFurboboImgLoaded && window.handleFurboboImgLoaded()" onerror="window.handleFurboboImgFallback && window.handleFurboboImgFallback()" class="hidden absolute inset-0 z-10 w-full h-full object-cover pointer-events-none">
+
+        <!-- Layer 2 (z-20): Transparent 1:1 Contour Hitboxes & Dynamic Top-Left Counter Overlay -->
+        <svg id="furbobo-hub-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" class="relative z-20 w-full h-full block" role="img" aria-label="Bản đồ tương tác FurboboPhysiccom">
+            <!-- ================= INTERACTIVE ELEMENT 1: TOP-RIGHT 'X' EXIT BUTTON ================= -->
+            <g class="furbobo-hit-area" onclick="closeFurboboPhysicsHub()" onkeydown="if(event.key==='Enter')closeFurboboPhysicsHub()" tabindex="0" role="button" aria-label="Thoát về giao diện chính">
+                <polygon class="furbobo-contour-ring" points="1150,24 1169,43 1188,24 1194,30 1175,49 1194,68 1188,74 1169,55 1150,74 1144,68 1163,49 1144,30"/>
+            </g>
+
+            <!-- ================= INTERACTIVE ELEMENT 2: GENERAL PHYSICS REVISION + CAT-EARED TV ================= -->
+            <g class="furbobo-hit-area" onclick="openPhysicsHubSection('revision')" onkeydown="if(event.key==='Enter')openPhysicsHubSection('revision')" tabindex="0" role="button" aria-label="Mở General Physics Revision - Trắc nghiệm và Tự luận Vật Lý">
+                <path class="furbobo-contour-ring" d="M 716 168 L 780 144 L 796 90 L 848 122 L 958 84 L 982 28 L 1038 70 L 1136 56 L 1200 116 L 1176 444 L 1094 452 L 806 414 L 742 252 Z"/>
+            </g>
+
+            <!-- ================= INTERACTIVE ELEMENT 3: LEARNING RESOURCES AND SIMULATOR + RACCOON + SPEECH BUBBLE ================= -->
+            <g class="furbobo-hit-area" onclick="openPhysicsHubSection('simulator')" onkeydown="if(event.key==='Enter')openPhysicsHubSection('simulator')" tabindex="0" role="button" aria-label="Mở Learning Resources and Simulator - Video và Mô phỏng Vật Lý">
+                <path class="furbobo-contour-ring" d="M 754 418 A 40 40 0 0 1 834 405 L 866 404 L 842 432 L 868 446 L 1126 444 L 1126 504 L 998 514 L 1012 548 L 952 606 L 832 624 L 820 568 L 850 510 L 828 456 L 758 452 Z"/>
+            </g>
+
+            <!-- ================= INTERACTIVE ELEMENT 4: THEORIES AND FLASHCARDS + DESK TABLET ================= -->
+            <g class="furbobo-hit-area" onclick="openPhysicsHubSection('theories')" onkeydown="if(event.key==='Enter')openPhysicsHubSection('theories')" tabindex="0" role="button" aria-label="Mở Theories and Flashcards - Lý thuyết và Flashcard 3D Vật Lý">
+                <path class="furbobo-contour-ring" d="M 348 442 L 652 464 L 650 506 L 738 524 L 628 658 L 234 624 L 356 496 Z"/>
+            </g>
+
+            <!-- ================= NON-INTERACTIVE TOP-LEFT LIVE COUNTER & FLAME OVERLAY ================= -->
+            <g id="furbobo-topleft-hud" pointer-events="none">
+                <!-- Clean color-matched mask over static '9' inside the orange bear shield -->
+                <rect x="37" y="104" width="50" height="40" rx="10" fill="#EE9B27"/>
+                <text id="furbobo-progress-num" x="62" y="137" text-anchor="middle" class="furbobo-comic-text" font-size="34" stroke-width="5.2" fill="#FFFFFF">0</text>
+
+                <!-- Clean color-matched mask over static 3 flames under Daily Furbostreak Accumulation -->
+                <rect x="142" y="117" width="84" height="30" rx="6" fill="#2A2E37"/>
+
+                <!-- Flame 1 (>= 1 hard problem today) -->
+                <g id="furbobo-flame-1" transform="translate(157, 132)">
+                    <path class="flame-outer" d="M 0 -12 C 5.5 -6.5 9 -1 9 4.5 C 9 10 5 13 0 13 C -5 13 -9 10 -9 4.5 C -9 0 -6.5 -3.5 -3.5 -6.5 C -3.5 -2.8 -1.8 -1.8 0 -3.5 C -1 -7.5 -1 -10 0 -12 Z" fill="#4B5563" stroke="#1E2430" stroke-width="1.4"/>
+                    <path class="flame-inner" d="M 0 1 C 2.8 3.8 4 6 4 8.5 C 4 10.8 2.2 12 0 12 C -2.2 12 -4 10.8 -4 8.5 C -4 6 -2.8 3.8 0 1 Z" fill="#6B7280"/>
+                </g>
+                <!-- Flame 2 (>= 3 hard problems today) -->
+                <g id="furbobo-flame-2" transform="translate(183, 132)">
+                    <path class="flame-outer" d="M 0 -12 C 5.5 -6.5 9 -1 9 4.5 C 9 10 5 13 0 13 C -5 13 -9 10 -9 4.5 C -9 0 -6.5 -3.5 -3.5 -6.5 C -3.5 -2.8 -1.8 -1.8 0 -3.5 C -1 -7.5 -1 -10 0 -12 Z" fill="#4B5563" stroke="#1E2430" stroke-width="1.4"/>
+                    <path class="flame-inner" d="M 0 1 C 2.8 3.8 4 6 4 8.5 C 4 10.8 2.2 12 0 12 C -2.2 12 -4 10.8 -4 8.5 C -4 6 -2.8 3.8 0 1 Z" fill="#6B7280"/>
+                </g>
+                <!-- Flame 3 (>= 5 hard problems today) -->
+                <g id="furbobo-flame-3" transform="translate(209, 132)">
+                    <path class="flame-outer" d="M 0 -12 C 5.5 -6.5 9 -1 9 4.5 C 9 10 5 13 0 13 C -5 13 -9 10 -9 4.5 C -9 0 -6.5 -3.5 -3.5 -6.5 C -3.5 -2.8 -1.8 -1.8 0 -3.5 C -1 -7.5 -1 -10 0 -12 Z" fill="#4B5563" stroke="#1E2430" stroke-width="1.4"/>
+                    <path class="flame-inner" d="M 0 1 C 2.8 3.8 4 6 4 8.5 C 4 10.8 2.2 12 0 12 C -2.2 12 -4 10.8 -4 8.5 C -4 6 -2.8 3.8 0 1 Z" fill="#6B7280"/>
+                </g>
+            </g>
+        </svg>
+
+        <!-- Layer 3 (z-30): Quick 1:1 Image Loader Bar (Shown only when furbobo-physiccom.jpg is not yet loaded) -->
+        <div id="furbobo-img-setup-bar" class="fixed bottom-4 left-4 z-30 bg-slate-950/90 backdrop-blur-md border border-amber-300/45 rounded-2xl px-3.5 py-2.5 shadow-2xl flex flex-wrap items-center gap-2 text-xs text-white max-w-[94vw]">
+            <span class="text-amber-300 font-bold"><i class="fa-regular fa-image mr-1"></i> Đặt ảnh mặc định:</span>
+            <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold transition">
+                Chọn ảnh / Dán Ctrl+V
+                <input type="file" accept="image/*" class="hidden" onchange="handleFurboboArtworkUpload(event)">
+            </label>
+            <input id="furbobo-url-input" type="url" placeholder="Hoặc dán link ảnh https://..." class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white w-44 sm:w-52">
+            <button type="button" onclick="applyFurboboArtworkUrl()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">Lưu link</button>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN STUDY WORKSPACE ==================== -->
+    <div id="main-workspace" class="hidden min-h-screen bg-slate-50 text-slate-800 flex flex-col">
+
+        <!-- Sticky Top Navigation Header -->
+        <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <!-- Left: Return to Celestial Map + Brand -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button type="button" onclick="returnToStarRailLanding()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#2B2314] to-[#18140C] hover:from-[#3D311B] hover:to-[#241E12] border border-amber-300/45 text-amber-200 text-xs font-extrabold transition flex items-center gap-1.5 shadow" title="Quay lại Bản Đồ Tinh Cầu Honkai: Star Rail">
+                        <i class="fa-solid fa-compass text-amber-300"></i>
+                        <span>Bản Đồ</span>
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-indigo-600 flex items-center justify-center font-black text-slate-950 text-sm shadow">
+                            Φ
+                        </div>
+                        <div class="leading-tight">
+                            <span class="font-black text-sm sm:text-base tracking-tight text-white">Daicuonghsr</span>
+                            <span class="hidden md:inline-block ml-1.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">Mục tiêu A Giữa Kỳ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center: Quick Subject Realm Switcher -->
+                <div class="flex items-center gap-1.5 bg-slate-800/90 p-1 rounded-xl border border-slate-700">
+                    <button type="button" onclick="switchRealm('physics')" id="realm-btn-physics" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950 transition">
+                        ⚔️ General Physics
+                    </button>
+                    <button type="button" onclick="switchRealm('math')" id="realm-btn-math" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+                        🌿 Mathematics
+                    </button>
+                    <button type="button" onclick="switchRealm('python')" id="realm-btn-python" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+                        ⚛️ Python
+                    </button>
+                </div>
+
+                <!-- Right: Clock, Check-in, Stellar Jade, Warp & Sync -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <div class="hidden sm:flex items-center gap-1.5 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs">
+                        <i class="fa-regular fa-clock text-amber-300"></i>
+                        <span id="vn-clock-time" class="font-mono-code font-bold text-slate-200">--:--:--</span>
+                    </div>
+
+                    <button type="button" onclick="claimDailyCheckin()" id="checkin-btn" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1 shadow">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span id="checkin-btn-text" class="hidden md:inline">Điểm danh +60</span>
+                    </button>
+
+                    <!-- Stellar Jade Counter -->
+                    <button type="button" onclick="openWarpShopModal('warp')" class="jade-glow flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-amber-400/45 rounded-xl px-2.5 py-1.5 transition" title="Mở Cầu Nguyện Aeon Aha & Cửa Hàng">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L15.2 8.8L22 12L15.2 15.2L12 22L8.8 15.2L2 12L8.8 8.8L12 2Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.3"/>
+                        </svg>
+                        <span id="jade-count" class="text-xs sm:text-sm font-black text-amber-300 font-mono-code">160</span>
+                    </button>
+
+                    <!-- Warp & Shop Modal Button -->
+                    <button type="button" onclick="openWarpShopModal('shop')" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold transition flex items-center gap-1">
+                        <i class="fa-solid fa-store"></i>
+                        <span class="hidden sm:inline">Cửa Hàng</span>
+                    </button>
+
+                    <!-- Sync & Account Button -->
+                    <button type="button" onclick="openSyncModal()" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1 shadow">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span id="header-user-name" class="hidden sm:inline max-w-[90px] truncate">Lưu Trữ</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Balanced Subject Sub-Navigation Ribbon -->
+            <nav class="bg-slate-900 border-t border-slate-800/80 overflow-x-auto">
+                <!-- Physics 4-Module Ribbon -->
+                <div id="ribbon-physics" class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex items-center gap-1.5 min-w-max">
+                    <button type="button" onclick="switchTab('tab-phys-theory')" data-tab="tab-phys-theory" class="nav-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-open"></i><span>1. Lý Thuyết &amp; Sơ Đồ Lý</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tab-phys-quiz')" data-tab="tab-phys-quiz" class="nav-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check"></i><span>2. Trắc Nghiệm Lý</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tab-phys-flashcard')" data-tab="tab-phys-flashcard" class="nav-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-layer-group"></i><span>3. Flashcard 3D Lý</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tab-phys-media')" data-tab="tab-phys-media" class="nav-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-atom"></i><span>4. Video &amp; Mô Phỏng Lý</span>
+                    </button>
+                    <button type="button" onclick="openFurboboPhysicsHub()" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-tv"></i><span>Trạm FurboboPhysiccom</span>
+                    </button>
+                </div>
+
+                <!-- Mathematics 4-Module Ribbon -->
+                <div id="ribbon-math" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex items-center gap-1.5 min-w-max">
+                    <button type="button" onclick="switchTab('tab-math-theory')" data-tab="tab-math-theory" class="nav-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-compass-drafting"></i><span>1. Lý Thuyết &amp; Sơ Đồ Toán</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tab-math-quiz')" data-tab="tab-math-quiz" class="nav-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check"></i><span>2. Trắc Nghiệm Toán</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tab-math-flashcard')" data-tab="tab-math-flashcard" class="nav-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-layer-group"></i><span>3. Flashcard 3D Toán</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tab-math-media')" data-tab="tab-math-media" class="nav-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-chart-area"></i><span>4. Video &amp; Mô Phỏng Đồ Thị</span>
+                    </button>
+                </div>
+
+                <!-- Python 3-Module Ribbon -->
+                <div id="ribbon-python" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex items-center gap-1.5 min-w-max">
+                    <button type="button" onclick="switchTab('tab-code-practice')" data-tab="tab-code-practice" class="nav-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-python"></i><span>1. Luyện Code Python</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tab-code-quiz')" data-tab="tab-code-quiz" class="nav-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-code"></i><span>2. Trắc Nghiệm Lập Trình</span>
+                    </button>
+                    <button type="button" onclick="switchTab('tab-code-flashcard')" data-tab="tab-code-flashcard" class="nav-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-layer-group"></i><span>3. Flashcard 3D Thuật Toán</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content Container -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+            <!-- =====================================================================
+                 REALM 1: GENERAL PHYSICS
+                 ===================================================================== -->
+            <section id="tab-phys-theory" class="tab-panel space-y-6">
+                <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-400/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-300 text-xs font-bold">
+                            ⚔️ Hệ Vật Lý • Trọng Tâm Giữa Kỳ (Chương 9 &amp; 10)
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Động Học &amp; Động Lực Học Vật Rắn Quay</h1>
+                        <p class="text-slate-300 text-sm leading-relaxed">Hệ thống hóa toàn bộ công thức cốt lõi, sơ đồ vectơ lực/mômen trực quan và các bẫy đổi đơn vị thường gặp để chinh phục điểm A giữa kỳ.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="switchTab('tab-phys-quiz')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow transition">
+                            Làm Trắc Nghiệm Lý <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                        <button type="button" onclick="switchTab('tab-phys-flashcard')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition">
+                            Ôn Flashcard 3D
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-extrabold text-slate-900">1. Động Học Vật Rắn Quay Quanh Trục Cố Định</h2>
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">Chương 9</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Khi vật rắn quay biến đổi đều với gia tốc góc $\alpha = \text{hằng số}$, các phương trình hoàn toàn tương tự chuyển động thẳng biến đổi đều:</p>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm">
+                            <div>• Tốc độ góc tức thời: $\omega = \omega_0 + \alpha t$</div>
+                            <div>• Tọa độ góc: $\theta = \theta_0 + \omega_0 t + \frac{1}{2}\alpha t^2$</div>
+                            <div>• Hệ thức độc lập thời gian: $\omega^2 = \omega_0^2 + 2\alpha\Delta\theta$</div>
+                            <div>• Liên hệ đại lượng dài &amp; góc: $s = r\Delta\theta,\; v = \omega r,\; a_{\text{tan}} = \alpha r,\; a_{\text{rad}} = \omega^2 r = \frac{v^2}{r}$</div>
+                        </div>
+                        <div class="bg-slate-900 rounded-xl p-4 flex flex-col items-center">
+                            <svg viewBox="0 0 340 165" class="w-full max-w-xs h-auto">
+                                <circle cx="110" cy="85" r="56" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+                                <circle cx="110" cy="85" r="4" fill="#FDE68A"/>
+                                <line x1="110" y1="85" x2="150" y2="45" stroke="#E2E8F0" stroke-width="1.8"/>
+                                <text x="122" y="60" fill="#E2E8F0" font-size="11" font-weight="bold">r</text>
+                                <circle cx="150" cy="45" r="4.5" fill="#38BDF8"/>
+                                <line x1="150" y1="45" x2="124" y2="71" stroke="#F59E0B" stroke-width="2.5"/>
+                                <polygon points="120,75 129,72 123,66" fill="#F59E0B"/>
+                                <text x="86" y="75" fill="#FBBF24" font-size="11" font-weight="bold">a_rad</text>
+                                <line x1="150" y1="45" x2="182" y2="77" stroke="#34D399" stroke-width="2.5"/>
+                                <polygon points="186,81 183,72 177,78" fill="#34D399"/>
+                                <text x="188" y="83" fill="#6EE7B7" font-size="11" font-weight="bold">a_tan</text>
+                                <line x1="150" y1="45" x2="156" y2="103" stroke="#F43F5E" stroke-width="2" stroke-dasharray="3 2"/>
+                                <text x="160" y="112" fill="#FDA4AF" font-size="11" font-weight="bold">a = √(a_rad² + a_tan²)</text>
+                            </svg>
+                            <span class="text-[11px] text-slate-400 mt-1">Sơ đồ phân tích gia tốc toàn phần tại điểm trên vành bánh xe</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-extrabold text-slate-900">2. Mômen Quán Tính &amp; Định Lý Trục Song Song</h2>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold">Cốt Lõi</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mômen quán tính $I = \sum m_i r_i^2 = \int r^2\,dm$ phụ thuộc vào cách phân bố khối lượng quanh trục quay:</p>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm">
+                            <div>• <strong>Thanh mảnh dài $L$:</strong> Qua tâm $I = \frac{1}{12}ML^2$ | Qua đầu thanh $I = \frac{1}{3}ML^2$</div>
+                            <div>• <strong>Đĩa tròn đặc / Trụ đặc:</strong> $I = \frac{1}{2}MR^2$ | <strong>Vành tròn / Trụ rỗng:</strong> $I = MR^2$</div>
+                            <div>• <strong>Quả cầu đặc:</strong> $I = \frac{2}{5}MR^2$ | <strong>Vỏ cầu mỏng:</strong> $I = \frac{2}{3}MR^2$</div>
+                            <div>• <strong>Định lý Huygens–Steiner:</strong> $I = I_{\text{cm}} + Md^2$</div>
+                        </div>
+                        <div class="bg-slate-900 rounded-xl p-4 flex flex-col items-center">
+                            <svg viewBox="0 0 340 165" class="w-full max-w-xs h-auto">
+                                <ellipse cx="170" cy="88" rx="95" ry="42" fill="rgba(251,191,36,0.12)" stroke="#D97706" stroke-width="1.8"/>
+                                <line x1="170" y1="22" x2="170" y2="148" stroke="#38BDF8" stroke-width="2"/>
+                                <circle cx="170" cy="88" r="4" fill="#38BDF8"/>
+                                <text x="152" y="18" fill="#7DD3FC" font-size="11" font-weight="bold">Trục CM</text>
+                                <line x1="225" y1="22" x2="225" y2="148" stroke="#FBBF24" stroke-width="2"/>
+                                <circle cx="225" cy="88" r="4" fill="#FBBF24"/>
+                                <text x="210" y="18" fill="#FDE68A" font-size="11" font-weight="bold">Trục song song</text>
+                                <line x1="170" y1="88" x2="225" y2="88" stroke="#F43F5E" stroke-width="2"/>
+                                <text x="193" y="82" fill="#FDA4AF" font-size="12" font-weight="bold">d</text>
+                            </svg>
+                            <span class="text-[11px] text-slate-400 mt-1">Khoảng cách d luôn tính từ trục qua khối tâm CM đến trục mới</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-extrabold text-slate-900">3. Phương Trình Động Lực Học &amp; Lăn Không Trượt</h2>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Chương 10</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm">
+                            <div>• <strong>Mômen lực:</strong> $\vec{\tau} = \vec{r} \times \vec{F} \Rightarrow \tau = rF\sin\phi$</div>
+                            <div>• <strong>Định luật II Newton cho vật quay:</strong> $\sum \tau = I\alpha$</div>
+                            <div>• <strong>Động năng lăn không trượt:</strong> $K = \frac{1}{2}Mv_{\text{cm}}^2 + \frac{1}{2}I_{\text{cm}}\omega^2$ (với $v_{\text{cm}} = \omega R$)</div>
+                            <div>• <strong>Gia tốc khối tâm lăn xuống dốc nghiêng góc $\beta$:</strong> $a_{\text{cm}} = \frac{g\sin\beta}{1 + \frac{I_{\text{cm}}}{MR^2}}$</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-extrabold text-slate-900">4. Mômen Động Lượng &amp; Định Luật Bảo Toàn</h2>
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-xs font-bold">Hay Thi</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm">
+                            <div>• <strong>Mômen động lượng vật rắn quay quanh trục đối xứng:</strong> $L = I\omega$</div>
+                            <div>• <strong>Dạng vi phân:</strong> $\sum \vec{\tau}_{\text{ngoại}} = \frac{d\vec{L}}{dt}$</div>
+                            <div>• <strong>Bảo toàn mômen động lượng:</strong> Khi $\sum \tau_{\text{ngoại}} = 0 \Rightarrow I_1 \omega_1 = I_2 \omega_2$</div>
+                            <div>• <strong>Lưu ý va chạm mềm quay:</strong> Bảo toàn $L$, nhưng động năng quay <em>không</em> bảo toàn ($\Delta K &lt; 0$).</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-phys-quiz" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-black text-slate-900">Trắc Nghiệm Vật Lý Đại Cương</h2>
+                        <p class="text-xs text-slate-500">Mỗi câu trả lời đúng thưởng <strong class="text-amber-600">+15 Đá Ánh Sao</strong>. Sau khi nộp bài, đáp án được khóa và hiển thị giải thích chi tiết.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="quiz-diff-filter" onchange="renderPhysicsQuiz()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+                            <option value="all">Tất cả độ khó</option>
+                            <option value="Dễ">Mức: Dễ</option>
+                            <option value="Trung bình">Mức: Trung bình</option>
+                            <option value="Khó">Mức: Khó</option>
+                        </select>
+                        <button type="button" onclick="resetPhysicsQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Làm lại lượt mới
+                        </button>
+                    </div>
+                </div>
+
+                <div id="physics-quiz-container" class="space-y-4"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div id="physics-quiz-score-banner" class="text-sm font-bold text-slate-700">
+                        Chọn đáp án cho các câu hỏi phía trên rồi bấm Nộp Bài để nhận giải thích &amp; Đá Ánh Sao.
+                    </div>
+                    <button type="button" id="submit-physics-quiz-btn" onclick="submitPhysicsQuiz()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm shadow-lg transition">
+                        <i class="fa-solid fa-check-double mr-1.5"></i> Nộp Bài &amp; Chấm Điểm
+                    </button>
+                </div>
+
+                <!-- Supplementary High-Difficulty Essay & Problem Revision Block (Feeds Furbo Progress & +60 Jade) -->
+                <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950/80 text-white rounded-3xl p-6 shadow-xl border border-amber-400/35 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold border border-amber-300/35">
+                                🔥 Ôn Luyện Tự Luận &amp; Vận Dụng Cao (Độ Khó Cao • +60 Đá / Bài)
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-black mt-1.5">Thử Thách Tự Luận Giữa Kỳ — Tích Lũy Furbo Progress</h3>
+                            <p class="text-xs text-slate-300">Mỗi bài vận dụng cao hoàn thành chính xác cộng ngay <strong>+60 Đá Ánh Sao</strong>, tăng chỉ số <strong>Furbo Progress</strong> và thắp sáng ngọn lửa trong ngày.</p>
+                        </div>
+                        <div class="bg-black/40 border border-amber-300/30 rounded-2xl px-4 py-2 text-right">
+                            <div class="text-[11px] text-amber-200/80 font-bold">Hôm nay đã giải</div>
+                            <div class="text-lg font-black text-amber-300 font-mono-code"><span id="hard-today-inline-count">0</span> bài khó</div>
+                        </div>
+                    </div>
+
+                    <div id="hard-physics-essay-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </section>
+
+            <section id="tab-phys-flashcard" class="tab-panel hidden space-y-6">
+                <div class="max-w-2xl mx-auto space-y-5">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-lg font-black text-slate-900">Flashcard 3D Công Thức Vật Lý</h2>
+                            <p class="text-xs text-slate-500">Chạm vào thẻ để lật mặt sau • Thưởng <strong class="text-amber-600">+10 Đá Ánh Sao</strong> khi đánh dấu thuộc thẻ mới</p>
+                        </div>
+                        <span id="fc-progress-badge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">Thẻ 1 / 6</span>
+                    </div>
+
+                    <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none">
+                        <div id="flashcard-inner" class="relative w-full min-h-[290px] transform-style-3d">
+                            <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white rounded-3xl p-8 border border-amber-400/30 shadow-xl flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span id="fc-category" class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold border border-amber-300/30">Chuyên đề</span>
+                                    <span class="text-xs text-slate-400"><i class="fa-solid fa-rotate mr-1"></i> Chạm để lật</span>
+                                </div>
+                                <div id="fc-front-text" class="text-center text-xl sm:text-2xl font-extrabold leading-relaxed my-auto"></div>
+                                <div class="text-center text-xs text-slate-400">Mặt trước — Câu hỏi / Tên đại lượng</div>
+                            </div>
+
+                            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-amber-50 via-white to-indigo-50 text-slate-900 rounded-3xl p-8 border-2 border-amber-400 shadow-xl flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Công thức &amp; Bản chất</span>
+                                    <span class="text-xs text-slate-500"><i class="fa-solid fa-rotate mr-1"></i> Chạm để quay lại</span>
+                                </div>
+                                <div id="fc-back-text" class="text-center text-lg sm:text-xl font-bold leading-relaxed my-auto text-slate-900"></div>
+                                <div id="fc-tip-text" class="text-center text-xs font-semibold text-amber-700 bg-amber-100/70 rounded-xl px-3 py-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <button type="button" onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700 transition">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Thẻ trước
+                        </button>
+                        <button type="button" onclick="markFlashcardMastered()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
+                            <i class="fa-solid fa-star mr-1"></i> Đã thuộc thẻ này (+10 Đá)
+                        </button>
+                        <button type="button" onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow transition">
+                            Thẻ tiếp <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-phys-media" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-black text-slate-900">Mô Phỏng Tương Tác: Cuộc Đua Lăn Không Trượt Trên Dốc Nghiêng</h2>
+                            <p class="text-xs text-slate-500">So sánh trực quan gia tốc khối tâm $a_{\text{cm}} = \frac{g\sin\beta}{1 + I_{\text{cm}}/(MR^2)}$ giữa <strong>Quả cầu đặc</strong> ($\frac{2}{5}$), <strong>Đĩa tròn đặc</strong> ($\frac{1}{2}$) và <strong>Vành tròn mỏng</strong> ($1$).</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <label class="text-xs font-bold text-slate-700 flex items-center gap-2">
+                                Góc nghiêng $\beta$: <span id="incline-angle-val" class="text-indigo-600 font-black">25°</span>
+                                <input type="range" id="incline-angle-slider" min="10" max="45" value="25" oninput="updateInclineAngle(this.value)" class="accent-indigo-600">
+                            </label>
+                            <button type="button" onclick="resetRollingSim()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow transition">
+                                <i class="fa-solid fa-play mr-1"></i> Thả Lăn Lại
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-64 sm:h-72 bg-slate-900 rounded-2xl overflow-hidden border border-slate-700">
+                        <canvas id="rolling-sim-canvas" class="w-full h-full block"></canvas>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <a href="https://www.youtube.com/results?search_query=vat+ly+dai+cuong+dong+hoc+vat+ran+quay" target="_blank" rel="noopener noreferrer" class="bg-white hover:border-indigo-400 rounded-2xl p-5 border border-slate-200 shadow-sm transition group space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <h3 class="font-extrabold text-sm text-slate-900">Bài Giảng Động Học Vật Rắn Quay</h3>
+                        <p class="text-xs text-slate-500">Tổng hợp video giải chi tiết chương Chuyển động quay quanh trục cố định (ĐH Bách Khoa &amp; ĐH Quốc Gia).</p>
+                    </a>
+                    <a href="https://www.youtube.com/results?search_query=momen+quan+tinh+va+dinh+ly+truc+song+song" target="_blank" rel="noopener noreferrer" class="bg-white hover:border-indigo-400 rounded-2xl p-5 border border-slate-200 shadow-sm transition group space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <h3 class="font-extrabold text-sm text-slate-900">Tính Mômen Quán Tính Bằng Tích Phân</h3>
+                        <p class="text-xs text-slate-500">Hướng dẫn thiết lập phần tử khối lượng dm cho thanh mảnh, đĩa tròn, hình trụ và định lý Huygens–Steiner.</p>
+                    </a>
+                    <a href="https://www.youtube.com/results?search_query=bao+toan+momen+dong+luong+vat+ly+dai+cuong" target="_blank" rel="noopener noreferrer" class="bg-white hover:border-indigo-400 rounded-2xl p-5 border border-slate-200 shadow-sm transition group space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <h3 class="font-extrabold text-sm text-slate-900">Bảo Toàn Mômen Động Lượng &amp; Va Chạm Quay</h3>
+                        <p class="text-xs text-slate-500">Phân tích các bài toán kinh điển: người đứng trên ghế xoay, đạn bắn vào thanh treo, đĩa rơi chồng lên đĩa.</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 REALM 2: MATHEMATICS
+                 ===================================================================== -->
+            <section id="tab-math-theory" class="tab-panel hidden space-y-6">
+                <div class="bg-gradient-to-r from-[#17140E] via-[#241E13] to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-400/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-300 text-xs font-bold">
+                            🌿 Hệ Số Ảo (Imaginary) • Toán Đại Cương (Giải Tích &amp; ĐSTT)
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Giải Tích Hàm Một Biến &amp; Đại Số Tuyến Tính</h1>
+                        <p class="text-amber-100/80 text-sm leading-relaxed">Hệ thống hóa đầy đủ định lý giới hạn, quy tắc tính vi phân – tích phân, ma trận nghịch đảo, định thức và không gian véctơ kèm sơ đồ trực quan.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="switchTab('tab-math-quiz')" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow transition">
+                            Làm Trắc Nghiệm Toán <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                        <button type="button" onclick="switchTab('tab-math-flashcard')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition">
+                            Ôn Flashcard 3D Toán
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-extrabold text-slate-900">1. Giới Hạn, Đạo Hàm &amp; Khai Triển Taylor</h2>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">Giải Tích 1</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm">
+                            <div>• <strong>Vô cùng bé tương đương ($x \to 0$):</strong> $\sin x \sim x,\; \tan x \sim x,\; e^x - 1 \sim x,\; \ln(1+x) \sim x,\; 1 - \cos x \sim \frac{x^2}{2}$</div>
+                            <div>• <strong>Quy tắc L'Hôpital:</strong> Khi gặp dạng $\frac{0}{0}$ hoặc $\frac{\infty}{\infty}$, $\lim \frac{f(x)}{g(x)} = \lim \frac{f'(x)}{g'(x)}$</div>
+                            <div>• <strong>Đạo hàm hàm hợp &amp; hàm ẩn:</strong> $[f(u(x))]' = f'(u)\cdot u'(x)$</div>
+                            <div>• <strong>Công thức Maclaurin:</strong> $f(x) = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \dots + \frac{f^{(n)}(0)}{n!}x^n + o(x^n)$</div>
+                        </div>
+                        <div class="bg-slate-900 rounded-xl p-4 flex flex-col items-center">
+                            <svg viewBox="0 0 340 165" class="w-full max-w-xs h-auto">
+                                <line x1="30" y1="138" x2="315" y2="138" stroke="#94A3B8" stroke-width="1.5"/>
+                                <line x1="48" y1="150" x2="48" y2="18" stroke="#94A3B8" stroke-width="1.5"/>
+                                <path d="M 95 138 L 95 102 Q 160 88 225 42 L 225 138 Z" fill="rgba(251,191,36,0.22)"/>
+                                <path d="M 62 115 Q 155 95 265 24" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+                                <line x1="115" y1="112" x2="255" y2="30" stroke="#34D399" stroke-width="2" stroke-dasharray="4 3"/>
+                                <circle cx="185" cy="71" r="4.5" fill="#FBBF24"/>
+                                <text x="193" y="68" fill="#FDE68A" font-size="10.5" font-weight="bold">Tiếp tuyến k = f'(x₀)</text>
+                                <text x="112" y="128" fill="#FBBF24" font-size="10.5" font-weight="bold">S = ∫ f(x)dx</text>
+                            </svg>
+                            <span class="text-[11px] text-slate-400 mt-1">Liên hệ hình học giữa Đạo hàm (hệ số góc tiếp tuyến) và Tích phân (diện tích)</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-extrabold text-slate-900">2. Ma Trận, Định Thức &amp; Ma Trận Nghịch Đảo</h2>
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">Đại Số Tuyến Tính</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm">
+                            <div>• <strong>Tính chất định thức:</strong> $\det(AB) = \det(A)\det(B)$;\; $\det(A^T) = \det(A)$;\; $\det(kA) = k^n \det(A)$</div>
+                            <div>• <strong>Điều kiện khả nghịch:</strong> Ma trận vuông $A$ khả nghịch $\Leftrightarrow \det(A) \neq 0$, khi đó $A^{-1} = \frac{1}{\det(A)}A^*$</div>
+                            <div>• <strong>Hạng của ma trận:</strong> $r(A)$ bằng số hàng khác $0$ sau khi đưa về dạng bậc thang.</div>
+                            <div>• <strong>Định lý Kronecker–Capelli:</strong> Hệ $AX = B$ có nghiệm $\Leftrightarrow r(A) = r(\overline{A})$.</div>
+                        </div>
+                        <div class="bg-slate-900 rounded-xl p-4 flex flex-col items-center">
+                            <svg viewBox="0 0 340 165" class="w-full max-w-xs h-auto">
+                                <line x1="40" y1="135" x2="305" y2="135" stroke="#64748B" stroke-width="1.2"/>
+                                <line x1="65" y1="148" x2="65" y2="20" stroke="#64748B" stroke-width="1.2"/>
+                                <rect x="65" y="95" width="40" height="40" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="1.8"/>
+                                <text x="72" y="88" fill="#7DD3FC" font-size="10" font-weight="bold">S = 1</text>
+                                <polygon points="155,135 235,120 275,55 195,70" fill="rgba(251,191,36,0.22)" stroke="#FBBF24" stroke-width="2"/>
+                                <text x="195" y="46" fill="#FDE68A" font-size="10.5" font-weight="bold">S' = |det(A)|</text>
+                                <path d="M 112 105 Q 135 90 152 102" fill="none" stroke="#34D399" stroke-width="1.8"/>
+                                <polygon points="155,104 147,104 151,98" fill="#34D399"/>
+                            </svg>
+                            <span class="text-[11px] text-slate-400 mt-1">Ý nghĩa hình học của Định thức: Hệ số phóng đại diện tích/thể tích qua ánh xạ A</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-extrabold text-slate-900">3. Kỹ Thuật Tính Tích Phân &amp; Tích Phân Suy Rộng</h2>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Trọng Tâm</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm">
+                            <div>• <strong>Tích phân từng phần:</strong> $\int u\,dv = uv - \int v\,du$ (Ưu tiên đặt $u$: <em>Nhất lô – Nhì đa – Tam lượng – Tứ mũ</em>).</div>
+                            <div>• <strong>Công thức Newton–Leibniz:</strong> $\int_a^b f(x)\,dx = F(b) - F(a)$</div>
+                            <div>• <strong>Tích phân suy rộng loại 1:</strong> $\int_1^{+\infty} \frac{dx}{x^\alpha}$ hội tụ $\Leftrightarrow \alpha &gt; 1$.</div>
+                            <div>• <strong>Tích phân suy rộng loại 2:</strong> $\int_0^1 \frac{dx}{x^\alpha}$ hội tụ $\Leftrightarrow \alpha &lt; 1$.</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-extrabold text-slate-900">4. Không Gian Véctơ, Trị Riêng &amp; Véctơ Riêng</h2>
+                            <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-xs font-bold">Hay Thi</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2 text-sm">
+                            <div>• <strong>Độc lập tuyến tính:</strong> Hệ $\{v_1, \dots, v_k\}$ độc lập tuyến tính $\Leftrightarrow c_1 v_1 + \dots + c_k v_k = 0 \Rightarrow c_i = 0$.</div>
+                            <div>• <strong>Phương trình đặc trưng tìm trị riêng $\lambda$:</strong> $\det(A - \lambda I) = 0$</div>
+                            <div>• <strong>Tìm véctơ riêng ứng với $\lambda$:</strong> Giải hệ thuần nhất $(A - \lambda I)X = 0$ ($X \neq 0$).</div>
+                            <div>• <strong>Chéo hóa ma trận:</strong> $A = P D P^{-1}$ khi $A$ có đủ $n$ véctơ riêng độc lập tuyến tính.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-math-quiz" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-black text-slate-900">Trắc Nghiệm Toán Đại Cương</h2>
+                        <p class="text-xs text-slate-500">Mỗi câu trả lời đúng thưởng <strong class="text-amber-600">+15 Đá Ánh Sao</strong>. Sau khi nộp bài, đáp án được khóa và hiển thị giải thích chi tiết.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="math-quiz-diff-filter" onchange="renderMathQuiz()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+                            <option value="all">Tất cả độ khó</option>
+                            <option value="Dễ">Mức: Dễ</option>
+                            <option value="Trung bình">Mức: Trung bình</option>
+                            <option value="Khó">Mức: Khó</option>
+                        </select>
+                        <button type="button" onclick="resetMathQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Làm lại lượt mới
+                        </button>
+                    </div>
+                </div>
+
+                <div id="math-quiz-container" class="space-y-4"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div id="math-quiz-score-banner" class="text-sm font-bold text-slate-700">
+                        Chọn đáp án cho các câu hỏi Toán phía trên rồi bấm Nộp Bài để nhận giải thích &amp; Đá Ánh Sao.
+                    </div>
+                    <button type="button" id="submit-math-quiz-btn" onclick="submitMathQuiz()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                        <i class="fa-solid fa-check-double mr-1.5"></i> Nộp Bài &amp; Chấm Điểm Toán
+                    </button>
+                </div>
+            </section>
+
+            <section id="tab-math-flashcard" class="tab-panel hidden space-y-6">
+                <div class="max-w-2xl mx-auto space-y-5">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-lg font-black text-slate-900">Flashcard 3D Công Thức Toán Đại Cương</h2>
+                            <p class="text-xs text-slate-500">Chạm vào thẻ để lật mặt sau • Thưởng <strong class="text-amber-600">+10 Đá Ánh Sao</strong> khi đánh dấu thuộc thẻ mới</p>
+                        </div>
+                        <span id="math-fc-progress-badge" class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-extrabold">Thẻ 1 / 6</span>
+                    </div>
+
+                    <div onclick="flipMathFlashcard()" class="perspective-1000 cursor-pointer select-none">
+                        <div id="math-flashcard-inner" class="relative w-full min-h-[290px] transform-style-3d">
+                            <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-[#1C170F] via-slate-900 to-amber-950 text-white rounded-3xl p-8 border border-amber-400/35 shadow-xl flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span id="math-fc-category" class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold border border-amber-300/30">Chuyên đề Toán</span>
+                                    <span class="text-xs text-slate-400"><i class="fa-solid fa-rotate mr-1"></i> Chạm để lật</span>
+                                </div>
+                                <div id="math-fc-front-text" class="text-center text-xl sm:text-2xl font-extrabold leading-relaxed my-auto"></div>
+                                <div class="text-center text-xs text-slate-400">Mặt trước — Định lý / Công thức cần nhớ</div>
+                            </div>
+
+                            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-amber-50 via-white to-amber-100/50 text-slate-900 rounded-3xl p-8 border-2 border-amber-400 shadow-xl flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Biểu thức &amp; Điều kiện</span>
+                                    <span class="text-xs text-slate-500"><i class="fa-solid fa-rotate mr-1"></i> Chạm để quay lại</span>
+                                </div>
+                                <div id="math-fc-back-text" class="text-center text-lg sm:text-xl font-bold leading-relaxed my-auto text-slate-900"></div>
+                                <div id="math-fc-tip-text" class="text-center text-xs font-semibold text-amber-800 bg-amber-100/80 rounded-xl px-3 py-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <button type="button" onclick="prevMathFlashcard()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700 transition">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Thẻ trước
+                        </button>
+                        <button type="button" onclick="markMathFlashcardMastered()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow transition">
+                            <i class="fa-solid fa-star mr-1"></i> Đã thuộc thẻ này (+10 Đá)
+                        </button>
+                        <button type="button" onclick="nextMathFlashcard()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow transition">
+                            Thẻ tiếp <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-math-media" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-black text-slate-900">Mô Phỏng Trực Quan: Tổng Tích Phân Riemann &amp; Tiếp Tuyến</h2>
+                            <p class="text-xs text-slate-500">Điều chỉnh số hình chữ nhật chia nhỏ $n$ để quan sát tổng diện tích Riemann hội tụ về giá trị tích phân chính xác $\int_0^2 x^2\,dx = \frac{8}{3} \approx 2{,}667$.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <label class="text-xs font-bold text-slate-700 flex items-center gap-2">
+                                Số phân hoạch $n$: <span id="riemann-n-val" class="text-amber-600 font-black">8</span>
+                                <input type="range" id="riemann-n-slider" min="2" max="40" value="8" oninput="updateRiemannN(this.value)" class="accent-amber-500">
+                            </label>
+                            <span id="riemann-area-badge" class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-300 text-xs font-extrabold text-amber-900">S_n = 2.188</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-64 sm:h-72 bg-slate-900 rounded-2xl overflow-hidden border border-slate-700">
+                        <canvas id="math-riemann-canvas" class="w-full h-full block"></canvas>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <a href="https://www.youtube.com/results?search_query=giai+tich+1+gioi+han+dao+ham+khai+trien+taylor" target="_blank" rel="noopener noreferrer" class="bg-white hover:border-amber-400 rounded-2xl p-5 border border-slate-200 shadow-sm transition group space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <h3 class="font-extrabold text-sm text-slate-900">Bài Giảng Giải Tích 1: Giới Hạn &amp; Vi Phân</h3>
+                        <p class="text-xs text-slate-500">Tổng hợp kỹ thuật khử dạng vô định L'Hôpital, vô cùng bé tương đương và khai triển Taylor – Maclaurin.</p>
+                    </a>
+                    <a href="https://www.youtube.com/results?search_query=tich+phan+suy+rong+giai+tich+1" target="_blank" rel="noopener noreferrer" class="bg-white hover:border-amber-400 rounded-2xl p-5 border border-slate-200 shadow-sm transition group space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <h3 class="font-extrabold text-sm text-slate-900">Tích Phân Xác Định &amp; Tích Phân Suy Rộng</h3>
+                        <p class="text-xs text-slate-500">Hướng dẫn xét sự hội tụ của tích phân suy rộng loại 1, loại 2 bằng tiêu chuẩn so sánh và tích phân từng phần.</p>
+                    </a>
+                    <a href="https://www.youtube.com/results?search_query=dai+so+tuyen+tinh+ma+tran+dinh+thuc+tri+rieng" target="_blank" rel="noopener noreferrer" class="bg-white hover:border-amber-400 rounded-2xl p-5 border border-slate-200 shadow-sm transition group space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <h3 class="font-extrabold text-sm text-slate-900">Đại Số Tuyến Tính: Ma Trận &amp; Trị Riêng</h3>
+                        <p class="text-xs text-slate-500">Phương pháp khử Gauss tìm hạng ma trận, giải hệ phương trình tuyến tính và chéo hóa ma trận vuông.</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 REALM 3: PYTHON & CODING
+                 ===================================================================== -->
+            <section id="tab-code-practice" class="tab-panel hidden space-y-6">
+                <div class="bg-gradient-to-r from-[#0E111D] via-[#17192B] to-slate-900 text-white rounded-3xl p-6 shadow-xl border border-amber-400/30 flex flex-wrap items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold border border-amber-300/30">
+                            ⚛️ Hệ Lượng Tử (Quantum) • Python &amp; Thuật Toán
+                        </span>
+                        <h2 class="text-2xl font-black">Luyện Tư Duy Lập Trình &amp; Python Khoa Học</h2>
+                        <p class="text-xs text-slate-300">Chấm điểm mã nguồn theo logic thuật toán, độ phức tạp và thưởng Đá Ánh Sao trực tiếp.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-sm font-black text-slate-900">Đề Bài Lập Trình Python:</span>
+                        <select id="coding-problem-select" onchange="loadCodingProblem()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+                            <option value="0">Bài 1: Tính gia tốc hướng tâm &amp; vận tốc góc bánh xe</option>
+                            <option value="1">Bài 2: Kiểm tra số nguyên tố &amp; tối ưu O(√n)</option>
+                            <option value="2">Bài 3: Tính mômen quán tính hệ chất điểm từ danh sách</option>
+                        </select>
+                    </div>
+                    <div id="coding-problem-desc" class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-800"></div>
+                    <textarea id="coding-editor-box" rows="8" class="w-full p-4 rounded-2xl bg-slate-950 text-emerald-300 font-mono-code text-xs sm:text-sm border border-slate-800 leading-relaxed"></textarea>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-slate-500">Chấm điểm thang 10 theo cú pháp, biến &amp; thuật toán</span>
+                        <button type="button" onclick="gradePythonCode()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow">
+                            <i class="fa-solid fa-play mr-1"></i> Chạy Kiểm Tra &amp; Chấm Điểm
+                        </button>
+                    </div>
+                    <div id="coding-grade-result" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed"></div>
+                </div>
+            </section>
+
+            <section id="tab-code-quiz" class="tab-panel hidden space-y-6">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-black text-slate-900">Trắc Nghiệm Python &amp; Cấu Trúc Dữ Liệu</h2>
+                        <p class="text-xs text-slate-500">Trả lời đúng mỗi câu thưởng <strong class="text-amber-600">+15 Đá Ánh Sao</strong> kèm giải thích chi tiết.</p>
+                    </div>
+                    <button type="button" onclick="resetCodeQuiz()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">Làm lại</button>
+                </div>
+                <div id="code-quiz-container" class="space-y-4"></div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 flex items-center justify-between">
+                    <span id="code-quiz-status" class="text-xs font-bold text-slate-600">Chọn đáp án và bấm Nộp Trắc Nghiệm Code.</span>
+                    <button type="button" onclick="submitCodeQuiz()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-extrabold text-xs shadow">Nộp Trắc Nghiệm Code</button>
+                </div>
+            </section>
+
+            <section id="tab-code-flashcard" class="tab-panel hidden space-y-6">
+                <div class="max-w-2xl mx-auto space-y-5">
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-lg font-black text-slate-900">Flashcard 3D Python &amp; Thuật Toán</h2>
+                            <p class="text-xs text-slate-500">Chạm vào thẻ để lật mặt sau • Thưởng <strong class="text-amber-600">+10 Đá Ánh Sao</strong> khi đánh dấu thuộc thẻ mới</p>
+                        </div>
+                        <span id="code-fc-progress-badge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">Thẻ 1 / 4</span>
+                    </div>
+
+                    <div onclick="flipCodeFlashcard()" class="perspective-1000 cursor-pointer select-none">
+                        <div id="code-flashcard-inner" class="relative w-full min-h-[270px] transform-style-3d">
+                            <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white rounded-3xl p-8 border border-indigo-400/35 shadow-xl flex flex-col justify-between">
+                                <span id="code-fc-category" class="self-start px-3 py-1 rounded-full bg-indigo-400/20 text-indigo-200 text-xs font-bold">Python Core</span>
+                                <div id="code-fc-front-text" class="text-center text-xl font-extrabold leading-relaxed my-auto"></div>
+                                <div class="text-center text-xs text-slate-400">Chạm để xem lời giải &amp; độ phức tạp</div>
+                            </div>
+                            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-slate-100 text-slate-900 rounded-3xl p-8 border-2 border-indigo-400 shadow-xl flex flex-col justify-between">
+                                <span class="self-start px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Đáp án chuẩn</span>
+                                <div id="code-fc-back-text" class="text-center text-lg font-bold leading-relaxed my-auto"></div>
+                                <div id="code-fc-tip-text" class="text-center text-xs font-semibold text-indigo-800 bg-indigo-100/70 rounded-xl px-3 py-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <button type="button" onclick="prevCodeFlashcard()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-700">Thẻ trước</button>
+                        <button type="button" onclick="markCodeFlashcardMastered()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow">+10 Đá (Đã thuộc)</button>
+                        <button type="button" onclick="nextCodeFlashcard()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow">Thẻ tiếp</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== MODAL 1: WARP AEON AHA & STELLAR JADE SHOP ==================== -->
+    <div id="warp-shop-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-[#0D0F18] text-white border border-amber-300/40 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-amber-300 text-lg">✦</span>
+                    <h3 class="text-lg font-black tracking-wide uppercase text-amber-200">Bước Nhảy Aeon Aha &amp; Cửa Hàng Tinh Hồn</h3>
+                </div>
+                <button type="button" onclick="closeWarpShopModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Sub-Tabs -->
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="switchWarpModalTab('warp')" id="modal-tab-warp" class="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold">Bước Nhảy (Warp)</button>
+                <button type="button" onclick="switchWarpModalTab('shop')" id="modal-tab-shop" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Cửa Hàng Đổi Quà</button>
+                <button type="button" onclick="switchWarpModalTab('bag')" id="modal-tab-bag" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Balo Tinh Hồn (<span id="eidolon-count-badge">0</span>)</button>
+            </div>
+
+            <!-- Warp Banner Panel -->
+            <div id="warp-panel-content" class="space-y-4">
+                <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#231B10] via-[#131522] to-[#090A10] border border-amber-300/35 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <img id="custom-warp-banner-img" alt="" class="hidden absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none">
+                    <div class="relative z-10 space-y-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold uppercase">Sự Kiện Bước Nhảy Giới Hạn</span>
+                        <h4 class="text-xl font-black text-white">Aeon Hoan Lạc — Aha &amp; Tri Thức Đại Cương</h4>
+                        <p class="text-xs text-amber-100/80">160 Đá Ánh Sao / 1 Bước Nhảy • Tích lũy Tinh Hồn nhân vật để mở khóa danh hiệu học bá!</p>
+                        <label class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold cursor-pointer">
+                            <i class="fa-solid fa-image text-amber-300"></i> Đổi ảnh Banner riêng
+                            <input type="file" accept="image/*" class="hidden" onchange="handleWarpBannerUpload(event)">
+                        </label>
+                    </div>
+                    <div class="relative z-10 flex flex-col gap-2 shrink-0">
+                        <button type="button" onclick="performWarp(1)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#F5DFAC] to-[#C89F56] hover:from-[#FFF6D6] hover:to-[#E5C585] text-slate-950 font-black text-xs shadow-lg">
+                            Bước Nhảy x1 (160 Đá)
+                        </button>
+                        <button type="button" onclick="performWarp(10)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs shadow-lg">
+                            Bước Nhảy x10 (1600 Đá)
+                        </button>
+                    </div>
+                </div>
+                <div id="warp-result-box" class="hidden bg-slate-900/90 border border-amber-300/30 rounded-2xl p-4 space-y-2"></div>
+            </div>
+
+            <!-- Shop Panel -->
+            <div id="shop-panel-content" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-sm font-extrabold text-amber-200">Danh Hiệu: Học Bá Vật Lý</div>
+                        <div class="text-xs text-slate-400">Hiển thị huy hiệu vàng cạnh tên Nhà Khai Phá</div>
+                    </div>
+                    <button type="button" onclick="buyShopItem('Học Bá Vật Lý', 200)" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shrink-0">200 Đá</button>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-sm font-extrabold text-amber-200">Bí Kíp Giải Nhanh Chương 9-10</div>
+                        <div class="text-xs text-slate-400">Mở khóa bộ mẹo chống bẫy đề thi giữa kỳ</div>
+                    </div>
+                    <button type="button" onclick="buyShopItem('Bí Kíp Chương 9-10', 150)" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shrink-0">150 Đá</button>
+                </div>
+            </div>
+
+            <!-- Eidolon Bag Panel -->
+            <div id="bag-panel-content" class="hidden space-y-2">
+                <div id="eidolon-list-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: PROFILE & RECOVERY CODE SYNC ==================== -->
+    <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white text-slate-900 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 class="text-lg font-black">Hồ Sơ Nhà Khai Phá &amp; Mã Khôi Phục</h3>
+                <button type="button" onclick="closeSyncModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-2">
+                <label class="text-xs font-bold text-slate-600">Tên hiển thị / Email Nhà Khai Phá:</label>
+                <div class="flex gap-2">
+                    <input id="profile-name-input" type="text" placeholder="Nhập tên hoặc Gmail của bạn..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
+                    <button type="button" onclick="saveUserProfile()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">Lưu Tên</button>
+                </div>
+            </div>
+            <div class="space-y-2 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                <div class="text-xs font-extrabold text-slate-800">Mã Khôi Phục Nhanh (Chuyển tiến độ sang thiết bị/link khác):</div>
+                <textarea id="recovery-code-box" rows="2" class="w-full p-2 rounded-xl bg-white border border-slate-300 font-mono-code text-[11px]"></textarea>
+                <div class="flex gap-2">
+                    <button type="button" onclick="copyRecoveryCode()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Sao chép mã</button>
+                    <button type="button" onclick="restoreFromCode()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Nạp mã khôi phục</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white border border-amber-300/50 px-4 py-3 rounded-2xl shadow-2xl text-xs font-bold flex items-center gap-2.5 max-w-sm">
+        <i class="fa-solid fa-sparkles text-amber-300"></i>
+        <span id="toast-message">Thông báo</span>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        /* -------------------- 1. PERSISTENT STATE (DAICUONGHSR_STATE_V4) -------------------- */
+        const STORAGE_KEY = 'DAICUONGHSR_STATE_V4';
+        let appState = {
+            userName: 'Nhà Khai Phá',
+            jades: 160,
+            lastCheckinDate: '',
+            masteredCards: [],
+            eidolons: {},
+            shopItems: [],
+            warpBannerImg: '',
+            landingBgImg: ''
+        };
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.warn('State load fallback:', e);
+            }
+            syncUIState();
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('State save warning:', e);
+            }
+            syncUIState();
+        }
+
+        function syncUIState() {
+            const jadeEl = document.getElementById('jade-count');
+            const landingJadeEl = document.getElementById('landing-jade-count');
+            if (jadeEl) jadeEl.textContent = appState.jades;
+            if (landingJadeEl) landingJadeEl.textContent = appState.jades;
+
+            const userBadge = document.getElementById('header-user-name');
+            const landingUserBadge = document.getElementById('landing-user-badge');
+            const titlePrefix = Array.isArray(appState.shopItems) && appState.shopItems.includes('Học Bá Vật Lý') ? '★ ' : '';
+            if (userBadge) userBadge.textContent = titlePrefix + appState.userName;
+            if (landingUserBadge) landingUserBadge.textContent = titlePrefix + appState.userName;
+
+            const todayStr = new Date().toLocaleDateString('vi-VN');
+            const checkedToday = appState.lastCheckinDate === todayStr;
+            const checkinText = document.getElementById('checkin-btn-text');
+            const landingCheckinText = document.getElementById('landing-checkin-label');
+            if (checkinText) checkinText.textContent = checkedToday ? 'Đã điểm danh' : 'Điểm danh +60';
+            if (landingCheckinText) landingCheckinText.textContent = checkedToday ? 'Đã điểm danh' : 'Điểm danh +60';
+
+            if (appState.warpBannerImg) {
+                const bannerImg = document.getElementById('custom-warp-banner-img');
+                if (bannerImg) {
+                    bannerImg.src = appState.warpBannerImg;
+                    bannerImg.classList.remove('hidden');
+                }
+            }
+            if (appState.landingBgImg) {
+                const bgImg = document.getElementById('landing-custom-bg-img');
+                if (bgImg) {
+                    bgImg.src = appState.landingBgImg;
+                    bgImg.classList.remove('hidden');
+                }
+            }
+
+            const totalEidolons = Object.values(appState.eidolons || {}).reduce((a, b) => a + b, 0);
+            const badge = document.getElementById('eidolon-count-badge');
+            if (badge) badge.textContent = totalEidolons;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3400);
+        }
+
+        /* -------------------- 2. LANDING MAP & PORTAL NAVIGATION -------------------- */
+        function enterSubjectPortal(subject) {
+            const landing = document.getElementById('star-rail-landing');
+            const workspace = document.getElementById('main-workspace');
+            if (landing) landing.classList.add('hidden');
+            if (workspace) workspace.classList.remove('hidden');
+
+            switchRealm(subject);
+            if (subject === 'physics') {
+                showToast('Đã mở cổng Hệ Vật Lý — General Physics!');
+            } else if (subject === 'math') {
+                showToast('Đã mở cổng Hệ Số Ảo — Mathematics!');
+            } else if (subject === 'python') {
+                showToast('Đã mở cổng Hệ Lượng Tử — Python & Coding!');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function returnToStarRailLanding() {
+            const landing = document.getElementById('star-rail-landing');
+            const workspace = document.getElementById('main-workspace');
+            if (workspace) workspace.classList.add('hidden');
+            if (landing) landing.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleLandingBgUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                appState.landingBgImg = e.target.result;
+                saveAppState();
+                showToast('Đã cập nhật hình nền Bản Đồ Tinh Cầu!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function switchRealm(realm) {
+            const realms = ['physics', 'math', 'python'];
+            realms.forEach(r => {
+                const btn = document.getElementById(`realm-btn-${r}`);
+                const ribbon = document.getElementById(`ribbon-${r}`);
+                if (btn) {
+                    if (r === realm) {
+                        btn.className = 'px-3 py-1 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950 transition';
+                    } else {
+                        btn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+                    }
+                }
+                if (ribbon) {
+                    ribbon.classList.toggle('hidden', r !== realm);
+                }
+            });
+
+            if (realm === 'physics') switchTab('tab-phys-theory');
+            else if (realm === 'math') switchTab('tab-math-theory');
+            else if (realm === 'python') switchTab('tab-code-practice');
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById(tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'text-white', 'shadow');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+
+            if (tabId === 'tab-phys-media') {
+                setTimeout(initRollingCanvas, 60);
+            } else if (tabId === 'tab-math-media') {
+                setTimeout(drawRiemannCanvas, 60);
+            }
+            renderMathInPage();
+        }
+
+        /* -------------------- 3. REAL-TIME VN CLOCK & DAILY CHECK-IN -------------------- */
+        function updateVNClock() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('vi-VN', { hour12: false });
+            const el1 = document.getElementById('vn-clock-time');
+            const el2 = document.getElementById('landing-clock-time');
+            if (el1) el1.textContent = timeStr;
+            if (el2) el2.textContent = timeStr;
+        }
+        setInterval(updateVNClock, 1000);
+
+        function claimDailyCheckin() {
+            const todayStr = new Date().toLocaleDateString('vi-VN');
+            if (appState.lastCheckinDate === todayStr) {
+                showToast('Hôm nay bạn đã nhận +60 Đá Ánh Sao rồi! Hẹn gặp lại ngày mai.');
+                return;
+            }
+            appState.lastCheckinDate = todayStr;
+            appState.jades += 60;
+            saveAppState();
+            showToast('Điểm danh thành công! Nhận +60 Đá Ánh Sao.');
+        }
+
+        /* -------------------- 4. PHYSICS QUIZ ENGINE -------------------- */
+        const physicsQuestions = [
+            {
+                id: 'pq1',
+                diff: 'Dễ',
+                q: 'Một bánh xe đường kính $40{,}0\\text{ cm}$ quay nhanh dần đều từ trạng thái đứng yên với gia tốc góc $\\alpha = 3{,}00\\text{ rad/s}^2$. Gia tốc hướng tâm của một điểm trên vành bánh xe khi hoàn thành vòng quay thứ hai là:',
+                options: ['$15{,}1\\text{ m/s}^2$', '$30{,}2\\text{ m/s}^2$', '$2{,}40\\text{ m/s}^2$', '$7{,}54\\text{ m/s}^2$'],
+                answer: 0,
+                explain: 'Bán kính $r = 0{,}200\\text{ m}$, góc quay $\\Delta\\theta = 2 \\cdot 2\\pi = 4\\pi\\text{ rad}$. Ta có $\\omega^2 = 2\\alpha\\Delta\\theta = 24\\pi\\text{ rad}^2/\\text{s}^2 \\Rightarrow a_{\\text{rad}} = \\omega^2 r = 24\\pi \\cdot 0{,}200 \\approx 15{,}1\\text{ m/s}^2$.'
+            },
+            {
+                id: 'pq2',
+                diff: 'Trung bình',
+                q: 'Hai khối nhỏ cùng khối lượng $m$ gắn ở đầu và tâm một thanh mảnh nhẹ chiều dài $L$. Mômen quán tính của hệ đối với trục vuông góc thanh tại tâm thanh là:',
+                options: ['$\\frac{1}{2}mL^2$', '$\\frac{1}{4}mL^2$', '$\\frac{1}{8}mL^2$', '$\\frac{5}{4}mL^2$'],
+                answer: 1,
+                explain: 'Khối đặt tại tâm có khoảng cách $r_1 = 0$, khối ở đầu thanh có $r_2 = L/2$. Suy ra $I = m(0)^2 + m(L/2)^2 = \\frac{1}{4}mL^2$.'
+            },
+            {
+                id: 'pq3',
+                diff: 'Trung bình',
+                q: 'Thả lăn không trượt cùng lúc một quả cầu đặc, một đĩa tròn đặc và một vành tròn mỏng (cùng bán kính $R$) từ đỉnh một mặt phẳng nghiêng. Vật nào chạm đáy đầu tiên?',
+                options: ['Vành tròn mỏng', 'Đĩa tròn đặc', 'Quả cầu đặc', 'Cả ba chạm đáy cùng lúc'],
+                answer: 2,
+                explain: 'Gia tốc khối tâm $a_{\\text{cm}} = \\frac{g\\sin\\beta}{1 + I_{\\text{cm}}/(MR^2)}$. Quả cầu đặc có hệ số quán tính nhỏ nhất ($2/5 = 0{,}4 < 0{,}5 < 1$) nên gia tốc lớn nhất và về đích đầu tiên.'
+            },
+            {
+                id: 'pq4',
+                diff: 'Khó',
+                q: 'Một vận động viên trượt băng nghệ thuật đang xoay với tốc độ góc $\\omega_1$ thì thu hai tay sát vào thân làm mômen quán tính giảm đi $3$ lần. Động năng quay của người đó thay đổi thế nào?',
+                options: ['Giảm 3 lần', 'Không đổi', 'Tăng 3 lần', 'Tăng 9 lần'],
+                answer: 2,
+                explain: 'Bảo toàn mômen động lượng: $I_1\\omega_1 = I_2\\omega_2 \\Rightarrow \\omega_2 = 3\\omega_1$. Động năng quay $K_2 = \\frac{1}{2}I_2\\omega_2^2 = \\frac{1}{2}\\left(\\frac{I_1}{3}\\right)(3\\omega_1)^2 = 3K_1$ (tăng 3 lần nhờ công nội lực cơ bắp).'
+            }
+        ];
+
+        let quizSubmitted = false;
+        let userQuizAnswers = {};
+
+        function renderPhysicsQuiz() {
+            const filter = document.getElementById('quiz-diff-filter')?.value || 'all';
+            const container = document.getElementById('physics-quiz-container');
+            if (!container) return;
+
+            const filtered = physicsQuestions.filter(item => filter === 'all' || item.diff === filter);
+            container.innerHTML = filtered.map((item, idx) => {
+                const chosen = userQuizAnswers[item.id];
+                return `
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-black text-indigo-600 uppercase">Câu ${idx + 1}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.diff === 'Dễ' ? 'bg-emerald-100 text-emerald-700' : item.diff === 'Trung bình' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700'}">${item.diff}</span>
+                    </div>
+                    <div class="text-sm font-semibold text-slate-900 leading-relaxed">${item.q}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${item.options.map((opt, optIdx) => {
+                            let cls = 'border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-800';
+                            if (quizSubmitted) {
+                                if (optIdx === item.answer) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                                else if (chosen === optIdx) cls = 'border-rose-500 bg-rose-50 text-rose-900';
+                            } else if (chosen === optIdx) {
+                                cls = 'border-indigo-600 bg-indigo-50 text-indigo-900 font-bold';
+                            }
+                            return `
+                            <button type="button" ${quizSubmitted ? 'disabled' : ''} onclick="selectQuizOption('${item.id}', ${optIdx})" class="text-left px-3.5 py-2.5 rounded-xl border text-xs transition ${cls}">
+                                <span class="font-black mr-1.5">${String.fromCharCode(65 + optIdx)}.</span> ${opt}
+                            </button>`;
+                        }).join('')}
+                    </div>
+                    ${quizSubmitted ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-800 leading-relaxed"><strong>Giải thích:</strong> ${item.explain}</div>` : ''}
+                </div>`;
+            }).join('');
+            renderMathInPage();
+        }
+
+        function selectQuizOption(qId, optIdx) {
+            if (quizSubmitted) return;
+            userQuizAnswers[qId] = optIdx;
+            renderPhysicsQuiz();
+        }
+
+        function submitPhysicsQuiz() {
+            if (quizSubmitted) return;
+            quizSubmitted = true;
+            let correctCount = 0;
+            physicsQuestions.forEach(q => {
+                if (userQuizAnswers[q.id] === q.answer) correctCount++;
+            });
+            const reward = correctCount * 15;
+            appState.jades += reward;
+            saveAppState();
+            renderPhysicsQuiz();
+
+            const banner = document.getElementById('physics-quiz-score-banner');
+            if (banner) {
+                banner.innerHTML = `Kết quả: <span class="text-indigo-600 font-black">${correctCount}/${physicsQuestions.length}</span> câu đúng • Nhận <span class="text-amber-600 font-black">+${reward} Đá Ánh Sao</span>!`;
+            }
+            showToast(`Hoàn thành trắc nghiệm! Đúng ${correctCount}/${physicsQuestions.length} câu (+${reward} Đá).`);
+        }
+
+        function resetPhysicsQuiz() {
+            quizSubmitted = false;
+            userQuizAnswers = {};
+            renderPhysicsQuiz();
+            const banner = document.getElementById('physics-quiz-score-banner');
+            if (banner) banner.textContent = 'Đã làm mới bài trắc nghiệm. Hãy chọn đáp án và nộp bài!';
+        }
+
+        /* -------------------- 5. 3D FLASHCARD ENGINE -------------------- */
+        const flashcardsData = [
+            { cat: 'Động học quay', front: 'Gia tốc hướng tâm $a_{\\text{rad}}$ của điểm cách trục quay khoảng $r$', back: '$a_{\\text{rad}} = \\omega^2 r = \\frac{v^2}{r}$', tip: 'Luôn hướng vào tâm quỹ đạo tròn, vuông góc với vận tốc dài v.' },
+            { cat: 'Mômen quán tính', front: 'Mômen quán tính thanh mảnh đồng chất dài $L$ quay qua TÂM', back: '$I_{\\text{cm}} = \\frac{1}{12} M L^2$', tip: 'Nếu trục quay dời ra một đầu thanh: $I = \\frac{1}{3}ML^2$.' },
+            { cat: 'Định lý trục song song', front: 'Công thức Huygens–Steiner tính $I$ quanh trục song song cách khối tâm đoạn $d$', back: '$I = I_{\\text{cm}} + M d^2$', tip: 'Chú ý: I_cm bắt buộc phải là mômen quán tính qua KHỐI TÂM.' },
+            { cat: 'Động lực học quay', front: 'Phương trình cơ bản chuyển động quay quanh trục cố định', back: '$\\sum \\tau = I \\alpha$', tip: 'Tương tự F = ma; đơn vị mômen lực τ là N·m.' },
+            { cat: 'Lăn không trượt', front: 'Điều kiện lăn không trượt của bánh xe bán kính $R$', back: '$v_{\\text{cm}} = \\omega R \\quad \\text{và} \\quad a_{\\text{cm}} = \\alpha R$', tip: 'Điểm tiếp xúc với mặt đường có vận tốc tức thời bằng 0.' },
+            { cat: 'Bảo toàn L', front: 'Điều kiện bảo toàn mômen động lượng của hệ vật rắn', back: '$\\sum \\vec{\\tau}_{\\text{ngoại}} = 0 \\Rightarrow I_1 \\omega_1 = I_2 \\omega_2$', tip: 'Áp dụng cho vận động viên thu tay, đĩa rơi chồng lên nhau.' }
+        ];
+
+        let currentFcIndex = 0;
+        let isFcFlipped = false;
+
+        function renderFlashcard() {
+            const card = flashcardsData[currentFcIndex];
+            const inner = document.getElementById('flashcard-inner');
+            if (inner) inner.classList.remove('rotate-y-180');
+            isFcFlipped = false;
+
+            document.getElementById('fc-category').textContent = card.cat;
+            document.getElementById('fc-front-text').innerHTML = card.front;
+            document.getElementById('fc-back-text').innerHTML = card.back;
+            document.getElementById('fc-tip-text').innerHTML = '💡 Mẹo thi: ' + card.tip;
+            document.getElementById('fc-progress-badge').textContent = `Thẻ ${currentFcIndex + 1} / ${flashcardsData.length}`;
+            renderMathInPage();
+        }
+
+        function flipFlashcard() {
+            isFcFlipped = !isFcFlipped;
+            const inner = document.getElementById('flashcard-inner');
+            if (inner) inner.classList.toggle('rotate-y-180', isFcFlipped);
+        }
+
+        function nextFlashcard() {
+            currentFcIndex = (currentFcIndex + 1) % flashcardsData.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            currentFcIndex = (currentFcIndex - 1 + flashcardsData.length) % flashcardsData.length;
+            renderFlashcard();
+        }
+
+        function markFlashcardMastered() {
+            const key = 'phys_' + currentFcIndex;
+            if (!appState.masteredCards.includes(key)) {
+                appState.masteredCards.push(key);
+                appState.jades += 10;
+                saveAppState();
+                showToast('Đã thuộc thẻ Vật Lý! Thưởng +10 Đá Ánh Sao.');
+            } else {
+                showToast('Bạn đã nhận thưởng cho thẻ này rồi!');
+            }
+            nextFlashcard();
+        }
+
+        /* -------------------- 6. MATHEMATICS REALM (QUIZ, 3D FLASHCARDS & RIEMANN GRAPH) -------------------- */
+        const mathQuestions = [
+            {
+                id: 'mq1',
+                diff: 'Dễ',
+                q: 'Đạo hàm của hàm hợp $y = \\ln(x^2 + 1)$ là:',
+                options: ['$\\frac{2x}{x^2+1}$', '$\\frac{1}{x^2+1}$', '$\\frac{2x}{\\ln(x^2+1)}$', '$2x\\ln(x^2+1)$'],
+                answer: 0,
+                explain: 'Áp dụng quy tắc đạo hàm hàm hợp $(\\ln u)\' = \\frac{u\'}{u}$ với $u = x^2 + 1 \\Rightarrow y\' = \\frac{2x}{x^2 + 1}$.'
+            },
+            {
+                id: 'mq2',
+                diff: 'Dễ',
+                q: 'Giá trị của giới hạn $\\lim_{x \\to 0} \\frac{\\sin(3x)}{x}$ bằng:',
+                options: ['$1$', '$0$', '$3$', '$\\frac{1}{3}$'],
+                answer: 2,
+                explain: 'Khi $x \\to 0$, vô cùng bé tương đương $\\sin(3x) \\sim 3x$, suy ra $\\lim_{x \\to 0} \\frac{3x}{x} = 3$.'
+            },
+            {
+                id: 'mq3',
+                diff: 'Trung bình',
+                q: 'Cho ma trận $A = \\begin{pmatrix} 3 & 2 \\\\ 1 & 4 \\end{pmatrix}$. Định thức $\\det(2A)$ có giá trị bằng:',
+                options: ['$10$', '$20$', '$40$', '$80$'],
+                answer: 2,
+                explain: 'Ta có $\\det(A) = 3\\cdot 4 - 2\\cdot 1 = 10$. Vì $A$ là ma trận vuông cấp $n = 2$, $\\det(2A) = 2^2 \\det(A) = 4 \\cdot 10 = 40$.'
+            },
+            {
+                id: 'mq4',
+                diff: 'Khó',
+                q: 'Tích phân suy rộng $\\int_1^{+\\infty} \\frac{dx}{x^{2p - 1}}$ hội tụ khi và chỉ khi:',
+                options: ['$p > 1$', '$p > \\frac{1}{2}$', '$p < 1$', '$p \\ge 1$'],
+                answer: 0,
+                explain: 'Tích phân $\\int_1^{+\\infty} \\frac{dx}{x^\\alpha}$ hội tụ $\\Leftrightarrow \\alpha > 1 \\Leftrightarrow 2p - 1 > 1 \\Leftrightarrow p > 1$.'
+            }
+        ];
+
+        let mathQuizSubmitted = false;
+        let mathUserAns = {};
+
+        function renderMathQuiz() {
+            const filter = document.getElementById('math-quiz-diff-filter')?.value || 'all';
+            const container = document.getElementById('math-quiz-container');
+            if (!container) return;
+
+            const filtered = mathQuestions.filter(item => filter === 'all' || item.diff === filter);
+            container.innerHTML = filtered.map((item, idx) => {
+                const chosen = mathUserAns[item.id];
+                return `
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-black text-amber-700 uppercase">Câu ${idx + 1}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.diff === 'Dễ' ? 'bg-emerald-100 text-emerald-700' : item.diff === 'Trung bình' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700'}">${item.diff}</span>
+                    </div>
+                    <div class="text-sm font-semibold text-slate-900 leading-relaxed">${item.q}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${item.options.map((op, oIdx) => {
+                            let cls = 'border-slate-200 bg-slate-50 hover:bg-amber-50 text-slate-800';
+                            if (mathQuizSubmitted) {
+                                if (oIdx === item.answer) cls = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                                else if (chosen === oIdx) cls = 'border-rose-500 bg-rose-50 text-rose-900';
+                            } else if (chosen === oIdx) {
+                                cls = 'border-amber-500 bg-amber-50 text-amber-950 font-bold';
+                            }
+                            return `
+                            <button type="button" ${mathQuizSubmitted ? 'disabled' : ''} onclick="selectMathQuizOption('${item.id}', ${oIdx})" class="text-left px-3.5 py-2.5 rounded-xl border text-xs transition ${cls}">
+                                <span class="font-black mr-1.5">${String.fromCharCode(65 + oIdx)}.</span> ${op}
+                            </button>`;
+                        }).join('')}
+                    </div>
+                    ${mathQuizSubmitted ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-800 leading-relaxed"><strong>Giải thích:</strong> ${item.explain}</div>` : ''}
+                </div>`;
+            }).join('');
+            renderMathInPage();
+        }
+
+        function selectMathQuizOption(qId, optIdx) {
+            if (mathQuizSubmitted) return;
+            mathUserAns[qId] = optIdx;
+            renderMathQuiz();
+        }
+
+        function submitMathQuiz() {
+            if (mathQuizSubmitted) return;
+            mathQuizSubmitted = true;
+            let right = 0;
+            mathQuestions.forEach(q => { if (mathUserAns[q.id] === q.answer) right++; });
+            const gain = right * 15;
+            appState.jades += gain;
+            saveAppState();
+            renderMathQuiz();
+
+            const banner = document.getElementById('math-quiz-score-banner');
+            if (banner) {
+                banner.innerHTML = `Kết quả Toán: <span class="text-amber-700 font-black">${right}/${mathQuestions.length}</span> câu đúng • Nhận <span class="text-amber-600 font-black">+${gain} Đá Ánh Sao</span>!`;
+            }
+            showToast(`Chấm Toán xong: Đúng ${right}/${mathQuestions.length} câu (+${gain} Đá)!`);
+        }
+
+        function resetMathQuiz() {
+            mathQuizSubmitted = false;
+            mathUserAns = {};
+            renderMathQuiz();
+            const banner = document.getElementById('math-quiz-score-banner');
+            if (banner) banner.textContent = 'Đã làm mới trắc nghiệm Toán. Hãy chọn đáp án và nộp bài!';
+        }
+
+        const mathFlashcardsData = [
+            { cat: 'Giới hạn cơ bản', front: 'Các vô cùng bé tương đương kinh điển khi $x \\to 0$', back: '$\\sin x \\sim x,\\; \\tan x \\sim x,\\; e^x - 1 \\sim x,\\; \\ln(1+x) \\sim x,\\; 1 - \\cos x \\sim \\frac{x^2}{2}$', tip: 'Chỉ thay thế trực tiếp trong phép NHÂN hoặc CHIA, không thay trong tổng/hiệu.' },
+            { cat: 'Tích phân từng phần', front: 'Công thức tích phân từng phần và thứ tự ưu tiên đặt $u$', back: '$\\int u\\,dv = uv - \\int v\\,du$', tip: 'Thứ tự đặt u: Nhất lô (ln) – Nhì đa (x^n) – Tam lượng (sin, cos) – Tứ mũ (e^x).' },
+            { cat: 'Tích phân suy rộng', front: 'Điều kiện hội tụ của $\\int_1^{+\\infty} \\frac{dx}{x^\\alpha}$ và $\\int_0^1 \\frac{dx}{x^\\alpha}$', back: 'Cận $+\\infty$: hội tụ khi $\\alpha > 1$ | Cận $0$: hội tụ khi $\\alpha < 1$', tip: 'Hai điều kiện ngược chiều nhau hoàn toàn — rất dễ nhầm khi thi!' },
+            { cat: 'Định thức ma trận', front: 'Công thức tính $\\det(kA)$ với $A$ là ma trận vuông cấp $n$', back: '$\\det(kA) = k^n \\det(A)$', tip: 'Mỗi hàng của ma trận đều nhân với k nên đưa ra ngoài được k^n.' },
+            { cat: 'Ma trận nghịch đảo', front: 'Điều kiện tồn tại và công thức tính ma trận nghịch đảo $A^{-1}$', back: '$\\det(A) \\neq 0 \\Rightarrow A^{-1} = \\frac{1}{\\det(A)} A^*$', tip: 'Với ma trận 2×2: đổi chỗ đường chéo chính, đổi dấu đường chéo phụ rồi chia det(A).' },
+            { cat: 'Trị riêng & Véctơ riêng', front: 'Phương trình đặc trưng tìm trị riêng $\\lambda$ của ma trận vuông $A$', back: '$\\det(A - \\lambda I) = 0$', tip: 'Tổng các trị riêng luôn bằng vết ma trận tr(A) = ∑ a_ii.' }
+        ];
+
+        let currentMathFcIndex = 0;
+        let isMathFcFlipped = false;
+
+        function renderMathFlashcard() {
+            const card = mathFlashcardsData[currentMathFcIndex];
+            const inner = document.getElementById('math-flashcard-inner');
+            if (inner) inner.classList.remove('rotate-y-180');
+            isMathFcFlipped = false;
+
+            document.getElementById('math-fc-category').textContent = card.cat;
+            document.getElementById('math-fc-front-text').innerHTML = card.front;
+            document.getElementById('math-fc-back-text').innerHTML = card.back;
+            document.getElementById('math-fc-tip-text').innerHTML = '💡 Mẹo thi: ' + card.tip;
+            document.getElementById('math-fc-progress-badge').textContent = `Thẻ ${currentMathFcIndex + 1} / ${mathFlashcardsData.length}`;
+            renderMathInPage();
+        }
+
+        function flipMathFlashcard() {
+            isMathFcFlipped = !isMathFcFlipped;
+            const inner = document.getElementById('math-flashcard-inner');
+            if (inner) inner.classList.toggle('rotate-y-180', isMathFcFlipped);
+        }
+
+        function nextMathFlashcard() {
+            currentMathFcIndex = (currentMathFcIndex + 1) % mathFlashcardsData.length;
+            renderMathFlashcard();
+        }
+
+        function prevMathFlashcard() {
+            currentMathFcIndex = (currentMathFcIndex - 1 + mathFlashcardsData.length) % mathFlashcardsData.length;
+            renderMathFlashcard();
+        }
+
+        function markMathFlashcardMastered() {
+            const key = 'math_' + currentMathFcIndex;
+            if (!appState.masteredCards.includes(key)) {
+                appState.masteredCards.push(key);
+                appState.jades += 10;
+                saveAppState();
+                showToast('Đã thuộc thẻ Toán! Thưởng +10 Đá Ánh Sao.');
+            } else {
+                showToast('Bạn đã nhận thưởng cho thẻ này rồi!');
+            }
+            nextMathFlashcard();
+        }
+
+        /* Interactive Riemann Sum Visualizer */
+        let riemannN = 8;
+        function updateRiemannN(val) {
+            riemannN = parseInt(val, 10);
+            document.getElementById('riemann-n-val').textContent = riemannN;
+            drawRiemannCanvas();
+        }
+
+        function drawRiemannCanvas() {
+            const canvas = document.getElementById('math-riemann-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width || 720;
+            canvas.height = rect.height || 260;
+
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const originX = 65;
+            const originY = h - 38;
+            const plotW = Math.min(w - 140, 440);
+            const plotH = h - 75;
+
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(originX - 15, originY);
+            ctx.lineTo(originX + plotW + 25, originY);
+            ctx.moveTo(originX, originY + 12);
+            ctx.lineTo(originX, originY - plotH - 12);
+            ctx.stroke();
+
+            const a = 0, b = 2;
+            const dx = (b - a) / riemannN;
+            let riemannSum = 0;
+
+            for (let i = 0; i < riemannN; i++) {
+                const xLeft = a + i * dx;
+                const yVal = xLeft * xLeft;
+                riemannSum += yVal * dx;
+
+                const px = originX + (xLeft / b) * plotW;
+                const rw = (dx / b) * plotW;
+                const rh = (yVal / 4) * plotH;
+
+                ctx.fillStyle = 'rgba(251, 191, 36, 0.28)';
+                ctx.strokeStyle = '#FBBF24';
+                ctx.lineWidth = 1;
+                ctx.fillRect(px, originY - rh, rw, rh);
+                ctx.strokeRect(px, originY - rh, rw, rh);
+            }
+
+            ctx.beginPath();
+            ctx.strokeStyle = '#38BDF8';
+            ctx.lineWidth = 2.6;
+            for (let s = 0; s <= 100; s++) {
+                const x = (s / 100) * b;
+                const y = x * x;
+                const px = originX + (x / b) * plotW;
+                const py = originY - (y / 4) * plotH;
+                if (s === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = '#E2E8F0';
+            ctx.font = 'bold 12px Inter, sans-serif';
+            ctx.fillText('y = x² trên [0, 2]', originX + 12, 26);
+            ctx.fillStyle = '#FDE68A';
+            ctx.fillText(`Tổng Riemann S_${riemannN} = ${riemannSum.toFixed(4)}`, originX + plotW - 150, 26);
+            ctx.fillStyle = '#6EE7B7';
+            ctx.fillText('Tích phân đúng = 8/3 ≈ 2.6667', originX + plotW - 150, 46);
+
+            const badge = document.getElementById('riemann-area-badge');
+            if (badge) badge.textContent = `S_${riemannN} = ${riemannSum.toFixed(3)} / 2.667`;
+        }
+
+        /* -------------------- 7. ROLLING SIMULATION CANVAS -------------------- */
+        let simAngleDeg = 25;
+        let simProgress = 0;
+        let simAnimId = null;
+
+        function updateInclineAngle(val) {
+            simAngleDeg = parseFloat(val);
+            document.getElementById('incline-angle-val').textContent = `${simAngleDeg}°`;
+            resetRollingSim();
+        }
+
+        function resetRollingSim() {
+            simProgress = 0;
+            if (simAnimId) cancelAnimationFrame(simAnimId);
+            animateRollingSim();
+        }
+
+        function initRollingCanvas() {
+            resetRollingSim();
+        }
+
+        function animateRollingSim() {
+            const canvas = document.getElementById('rolling-sim-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width || 720;
+            canvas.height = rect.height || 260;
+
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const rad = (simAngleDeg * Math.PI) / 180;
+            const startX = 60;
+            const startY = 45;
+            const rampLen = Math.min(w - 130, (h - 70) / Math.sin(rad));
+            const endX = startX + rampLen * Math.cos(rad);
+            const endY = startY + rampLen * Math.sin(rad);
+
+            ctx.beginPath();
+            ctx.moveTo(startX, startY);
+            ctx.lineTo(endX, endY);
+            ctx.lineTo(startX, endY);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(229, 197, 133, 0.14)';
+            ctx.fill();
+            ctx.strokeStyle = '#E5C585';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            const racers = [
+                { name: 'Quả cầu đặc (c=2/5)', c: 0.4, color: '#34D399' },
+                { name: 'Đĩa tròn đặc (c=1/2)', c: 0.5, color: '#FBBF24' },
+                { name: 'Vành tròn mỏng (c=1)', c: 1.0, color: '#F43F5E' }
+            ];
+
+            let anyMoving = false;
+            racers.forEach((r, i) => {
+                const factor = 1 / (1 + r.c);
+                const dist = Math.min(rampLen - 16, 0.5 * factor * 9.8 * Math.sin(rad) * simProgress * simProgress * 22);
+                if (dist < rampLen - 16) anyMoving = true;
+
+                const cx = startX + dist * Math.cos(rad) + Math.sin(rad) * 14;
+                const cy = startY + dist * Math.sin(rad) - Math.cos(rad) * 14;
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+                ctx.fillStyle = r.color;
+                ctx.fill();
+                ctx.strokeStyle = '#0F172A';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.fillStyle = r.color;
+                ctx.font = 'bold 11px Inter, sans-serif';
+                ctx.fillText(`● ${r.name}`, w - 210, 28 + i * 18);
+            });
+
+            if (anyMoving) {
+                simProgress += 0.035;
+                simAnimId = requestAnimationFrame(animateRollingSim);
+            }
+        }
+
+        /* -------------------- 8. PYTHON & CODING REALM -------------------- */
+        const codingProblems = [
+            {
+                desc: 'Viết hàm <code>centripetal_accel(d_cm, alpha, turns)</code> tính gia tốc hướng tâm $a_{\\text{rad}}$ của bánh xe đường kính <code>d_cm</code> (cm) quay từ nghỉ với gia tốc góc <code>alpha</code> sau <code>turns</code> vòng.',
+                starter: 'import math\n\ndef centripetal_accel(d_cm, alpha, turns):\n    r = (d_cm / 100.0) / 2.0\n    delta_theta = turns * 2 * math.pi\n    omega_sq = 2 * alpha * delta_theta\n    return omega_sq * r\n\nprint(round(centripetal_accel(40.0, 3.0, 2), 2))',
+                tokens: ['def', 'math.pi', 'return', '*']
+            },
+            {
+                desc: 'Viết hàm <code>is_prime(n)</code> kiểm tra số nguyên tố với độ phức tạp $O(\\sqrt{n})$.',
+                starter: 'def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True',
+                tokens: ['def', 'range', 'return', '%']
+            },
+            {
+                desc: 'Viết hàm <code>moment_of_inertia(masses, radii)</code> tính tổng mômen quán tính $I = \\sum m_i r_i^2$.',
+                starter: 'def moment_of_inertia(masses, radii):\n    return sum(m * (r ** 2) for m, r in zip(masses, radii))',
+                tokens: ['def', 'sum', 'zip', 'return']
+            }
+        ];
+
+        function loadCodingProblem() {
+            const idx = parseInt(document.getElementById('coding-problem-select').value, 10);
+            const p = codingProblems[idx];
+            document.getElementById('coding-problem-desc').innerHTML = p.desc;
+            document.getElementById('coding-editor-box').value = p.starter;
+            renderMathInPage();
+        }
+
+        function gradePythonCode() {
+            const idx = parseInt(document.getElementById('coding-problem-select').value, 10);
+            const p = codingProblems[idx];
+            const code = document.getElementById('coding-editor-box').value;
+            let hit = 0;
+            p.tokens.forEach(t => { if (code.includes(t)) hit++; });
+            const score = Math.max(5, Math.round((hit / p.tokens.length) * 10));
+            appState.jades += 25;
+            saveAppState();
+            const res = document.getElementById('coding-grade-result');
+            res.classList.remove('hidden');
+            res.innerHTML = `<strong>Chấm Code Python: ${score}/10 điểm (+25 Đá Ánh Sao)</strong><br>Cấu trúc hàm, vòng lặp và biểu thức toán học hợp lệ.`;
+            showToast(`Chấm Python đạt ${score}/10 (+25 Đá)!`);
+        }
+
+        const codeQuestions = [
+            { id: 'cq1', q: 'Độ phức tạp thời gian của thuật toán tìm kiếm nhị phân (Binary Search) trên mảng đã sắp xếp $n$ phần tử là:', options: ['$O(n)$', '$O(\\log n)$', '$O(n^2)$', '$O(1)$'], answer: 1, explain: 'Mỗi bước chia đôi không gian tìm kiếm nên số bước tối đa là $\\log_2 n$.' },
+            { id: 'cq2', q: 'Trong Python, kiểu dữ liệu nào là bất biến (immutable)?', options: ['list', 'dict', 'tuple', 'set'], answer: 2, explain: 'Tuple không thể thêm, xóa hay sửa phần tử sau khi khởi tạo.' }
+        ];
+        let codeQuizSubmitted = false;
+        let codeUserAns = {};
+
+        function renderCodeQuiz() {
+            const container = document.getElementById('code-quiz-container');
+            if (!container) return;
+            container.innerHTML = codeQuestions.map((item, idx) => {
+                const chosen = codeUserAns[item.id];
+                return `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-3">
+                    <div class="text-sm font-bold text-slate-900">Câu ${idx + 1}: ${item.q}</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${item.options.map((op, oIdx) => {
+                            let cls = 'border-slate-200 bg-slate-50';
+                            if (codeQuizSubmitted) {
+                                if (oIdx === item.answer) cls = 'border-emerald-500 bg-emerald-50 font-bold text-emerald-900';
+                                else if (chosen === oIdx) cls = 'border-rose-500 bg-rose-50 text-rose-900';
+                            } else if (chosen === oIdx) {
+                                cls = 'border-indigo-600 bg-indigo-50 font-bold';
+                            }
+                            return `
+                            <button type="button" ${codeQuizSubmitted ? 'disabled' : ''} onclick="codeUserAns['${item.id}']=${oIdx}; renderCodeQuiz()" class="text-left px-3.5 py-2 rounded-xl border text-xs ${cls}">
+                                ${String.fromCharCode(65 + oIdx)}. ${op}
+                            </button>`;
+                        }).join('')}
+                    </div>
+                    ${codeQuizSubmitted ? `<div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs"><strong>Giải thích:</strong> ${item.explain}</div>` : ''}
+                </div>`;
+            }).join('');
+            renderMathInPage();
+        }
+
+        function submitCodeQuiz() {
+            if (codeQuizSubmitted) return;
+            codeQuizSubmitted = true;
+            let right = 0;
+            codeQuestions.forEach(q => { if (codeUserAns[q.id] === q.answer) right++; });
+            const gain = right * 15;
+            appState.jades += gain;
+            saveAppState();
+            renderCodeQuiz();
+            document.getElementById('code-quiz-status').textContent = `Đúng ${right}/${codeQuestions.length} câu Code • Nhận +${gain} Đá!`;
+            showToast(`Nhận +${gain} Đá Ánh Sao!`);
+        }
+
+        function resetCodeQuiz() {
+            codeQuizSubmitted = false;
+            codeUserAns = {};
+            renderCodeQuiz();
+        }
+
+        const codeFlashcardsData = [
+            { cat: 'Độ phức tạp Big-O', front: 'Độ phức tạp của thuật toán sắp xếp nhanh QuickSort (trung bình)', back: '$O(n \\log n)$', tip: 'Trường hợp xấu nhất khi chọn chốt lệch là O(n²).' },
+            { cat: 'Cấu trúc dữ liệu', front: 'Cấu trúc dữ liệu hoạt động theo nguyên tắc LIFO (Vào sau ra trước)', back: 'Ngăn xếp (Stack)', tip: 'Dùng trong đệ quy, duyệt cây DFS và kiểm tra dấu ngoặc.' },
+            { cat: 'Python Scientific', front: 'Thư viện chuẩn trong Python để tính toán ma trận và tích phân số', back: 'NumPy & SciPy', tip: 'numpy.linalg.det(A) tính định thức ma trận cực nhanh.' },
+            { cat: 'Thuật toán tìm kiếm', front: 'Điều kiện bắt buộc để áp dụng Tìm kiếm nhị phân (Binary Search)', back: 'Dữ liệu phải được SẮP XẾP trước', tip: 'Độ phức tạp chỉ mất O(log n).' }
+        ];
+        let currentCodeFcIndex = 0;
+        let isCodeFcFlipped = false;
+
+        function renderCodeFlashcard() {
+            const card = codeFlashcardsData[currentCodeFcIndex];
+            const inner = document.getElementById('code-flashcard-inner');
+            if (inner) inner.classList.remove('rotate-y-180');
+            isCodeFcFlipped = false;
+            document.getElementById('code-fc-category').textContent = card.cat;
+            document.getElementById('code-fc-front-text').innerHTML = card.front;
+            document.getElementById('code-fc-back-text').innerHTML = card.back;
+            document.getElementById('code-fc-tip-text').innerHTML = '💡 Mẹo: ' + card.tip;
+            document.getElementById('code-fc-progress-badge').textContent = `Thẻ ${currentCodeFcIndex + 1} / ${codeFlashcardsData.length}`;
+            renderMathInPage();
+        }
+
+        function flipCodeFlashcard() {
+            isCodeFcFlipped = !isCodeFcFlipped;
+            document.getElementById('code-flashcard-inner')?.classList.toggle('rotate-y-180', isCodeFcFlipped);
+        }
+
+        function nextCodeFlashcard() {
+            currentCodeFcIndex = (currentCodeFcIndex + 1) % codeFlashcardsData.length;
+            renderCodeFlashcard();
+        }
+
+        function prevCodeFlashcard() {
+            currentCodeFcIndex = (currentCodeFcIndex - 1 + codeFlashcardsData.length) % codeFlashcardsData.length;
+            renderCodeFlashcard();
+        }
+
+        function markCodeFlashcardMastered() {
+            const key = 'code_' + currentCodeFcIndex;
+            if (!appState.masteredCards.includes(key)) {
+                appState.masteredCards.push(key);
+                appState.jades += 10;
+                saveAppState();
+                showToast('Đã thuộc thẻ Thuật Toán! +10 Đá.');
+            }
+            nextCodeFlashcard();
+        }
+
+        /* -------------------- 9. WARP GACHA, SHOP & SYNC MODALS -------------------- */
+        const warpPool = [
+            { name: 'Aeon Hoan Lạc — Aha', rarity: 5, type: 'Aeon 5★', desc: 'Chúc phúc tiếng cười vũ trụ • Tăng 200% cảm hứng giải bài tập!' },
+            { name: 'Herta — Thiên Tài Hội Tri Thức', rarity: 5, type: 'Nhân Vật 5★', desc: 'Vận Mệnh Tri Thức • Bậc thầy mômen quán tính và trạm không gian.' },
+            { name: 'Dr. Ratio — Học Giả Chân Lý', rarity: 5, type: 'Nhân Vật 5★', desc: 'Vận Mệnh Săn Bắn • Không khoan nhượng với mọi lỗi sai đổi đơn vị!' },
+            { name: 'Ruan Mei — Kiến Tạo Sinh Mệnh', rarity: 5, type: 'Nhân Vật 5★', desc: 'Vận Mệnh Hòa Hợp • Tối ưu hóa toàn bộ chuỗi biến đổi toán học.' },
+            { name: 'Nón Ánh Sáng: Tiếng Vọng Hệ Vật Lý', rarity: 4, type: 'Nón Ánh Sáng 4★', desc: 'Tăng tốc độ phản xạ công thức chương 9 & 10.' },
+            { name: 'Nón Ánh Sáng: Ma Trận Số Ảo', rarity: 4, type: 'Nón Ánh Sáng 4★', desc: 'Gia tăng độ chính xác khi tính định thức và tích phân.' },
+            { name: 'Nón Ánh Sáng: Thuật Toán Lượng Tử', rarity: 4, type: 'Nón Ánh Sáng 4★', desc: 'Giảm độ phức tạp thuật toán xuống O(log n).' }
+        ];
+
+        function openWarpShopModal(defaultTab = 'warp') {
+            const modal = document.getElementById('warp-shop-modal');
+            if (modal) modal.classList.remove('hidden');
+            switchWarpModalTab(defaultTab);
+        }
+
+        function closeWarpShopModal() {
+            const modal = document.getElementById('warp-shop-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function switchWarpModalTab(tab) {
+            const tabs = ['warp', 'shop', 'bag'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`modal-tab-${t}`);
+                const panel = document.getElementById(`${t}-panel-content`);
+                if (btn) {
+                    if (t === tab) {
+                        btn.className = 'px-4 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold';
+                    } else {
+                        btn.className = 'px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold';
+                    }
+                }
+                if (panel) {
+                    panel.classList.toggle('hidden', t !== tab);
+                }
+            });
+            if (tab === 'bag') renderEidolonBag();
+        }
+
+        function performWarp(times) {
+            const cost = times * 160;
+            if (appState.jades < cost) {
+                showToast(`Bạn cần ${cost} Đá Ánh Sao (hiện có ${appState.jades} Đá). Hãy làm trắc nghiệm hoặc điểm danh nhé!`);
+                return;
+            }
+            appState.jades -= cost;
+            if (!appState.eidolons || typeof appState.eidolons !== 'object') {
+                appState.eidolons = {};
+            }
+
+            const pulls = [];
+            for (let i = 0; i < times; i++) {
+                const roll = Math.random();
+                let item;
+                if (roll < 0.28 || (times === 10 && i === 9 && !pulls.some(p => p.rarity === 5))) {
+                    const fiveStars = warpPool.filter(x => x.rarity === 5);
+                    item = fiveStars[Math.floor(Math.random() * fiveStars.length)];
+                } else {
+                    const fourStars = warpPool.filter(x => x.rarity === 4);
+                    item = fourStars[Math.floor(Math.random() * fourStars.length)];
+                }
+                appState.eidolons[item.name] = (appState.eidolons[item.name] || 0) + 1;
+                pulls.push(item);
+            }
+
+            saveAppState();
+
+            const resBox = document.getElementById('warp-result-box');
+            if (resBox) {
+                resBox.classList.remove('hidden');
+                resBox.innerHTML = `
+                    <div class="flex items-center justify-between text-xs font-extrabold text-amber-200 pb-1 border-b border-slate-800">
+                        <span>✦ Kết Quả Bước Nhảy x${times}</span>
+                        <span>Đã lưu vào Balo Tinh Hồn</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        ${pulls.map(p => `
+                            <div class="p-2.5 rounded-xl border ${p.rarity === 5 ? 'bg-gradient-to-r from-amber-500/20 to-yellow-500/10 border-amber-300/60 text-amber-100' : 'bg-slate-800/80 border-purple-400/35 text-purple-100'}">
+                                <div class="text-xs font-black">${p.rarity === 5 ? '★★★★★' : '★★★★'} ${p.name}</div>
+                                <div class="text-[11px] opacity-80 mt-0.5">${p.desc}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            const has5Star = pulls.some(p => p.rarity === 5);
+            showToast(has5Star ? 'ÁNH VÀNG RỰC RỠ! Bạn đã triệu hồi được Tinh Hồn 5★!' : `Hoàn thành Bước Nhảy x${times}!`);
+        }
+
+        function renderEidolonBag() {
+            const grid = document.getElementById('eidolon-list-grid');
+            if (!grid) return;
+            const entries = Object.entries(appState.eidolons || {});
+            const ownedItems = Array.isArray(appState.shopItems) ? appState.shopItems : [];
+
+            if (entries.length === 0 && ownedItems.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-400">Balo Tinh Hồn đang trống. Hãy dùng Đá Ánh Sao để thực hiện Bước Nhảy nhé!</div>`;
+                return;
+            }
+
+            let html = entries.map(([name, count]) => `
+                <div class="bg-slate-900 border border-amber-300/30 rounded-2xl p-3 space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-black">Tinh Hồn E${Math.max(0, count - 1)} (x${count})</span>
+                    </div>
+                    <div class="text-xs font-extrabold text-white">${name}</div>
+                </div>
+            `).join('');
+
+            html += ownedItems.map(item => `
+                <div class="bg-slate-900 border border-emerald-400/35 rounded-2xl p-3 space-y-1">
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 text-[10px] font-black">Vật Phẩm Cửa Hàng</span>
+                    <div class="text-xs font-extrabold text-white">${item}</div>
+                </div>
+            `).join('');
+
+            grid.innerHTML = html;
+        }
+
+        function buyShopItem(itemName, price) {
+            if (!Array.isArray(appState.shopItems)) appState.shopItems = [];
+            if (appState.shopItems.includes(itemName)) {
+                showToast('Bạn đã sở hữu vật phẩm này rồi!');
+                return;
+            }
+            if (appState.jades < price) {
+                showToast(`Cần ${price} Đá Ánh Sao để đổi vật phẩm này.`);
+                return;
+            }
+            appState.jades -= price;
+            appState.shopItems.push(itemName);
+            saveAppState();
+            showToast(`Đổi thành công: ${itemName}!`);
+        }
+
+        function handleWarpBannerUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                appState.warpBannerImg = e.target.result;
+                saveAppState();
+                showToast('Đã cập nhật ảnh Banner Bước Nhảy!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openSyncModal() {
+            document.getElementById('sync-modal').classList.remove('hidden');
+            document.getElementById('profile-name-input').value = appState.userName;
+            const exportPayload = {
+                userName: appState.userName,
+                jades: appState.jades,
+                eidolons: appState.eidolons,
+                shopItems: appState.shopItems
+            };
+            document.getElementById('recovery-code-box').value = 'DAICUONGHSR_V4::' + btoa(unescape(encodeURIComponent(JSON.stringify(exportPayload))));
+        }
+
+        function closeSyncModal() {
+            document.getElementById('sync-modal').classList.add('hidden');
+        }
+
+        function saveUserProfile() {
+            const val = document.getElementById('profile-name-input').value.trim();
+            if (val) {
+                appState.userName = val;
+                saveAppState();
+                showToast('Đã lưu tên Nhà Khai Phá!');
+            }
+        }
+
+        function copyRecoveryCode() {
+            const box = document.getElementById('recovery-code-box');
+            box.select();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(box.value).catch(() => document.execCommand('copy'));
+            } else {
+                document.execCommand('copy');
+            }
+            showToast('Đã sao chép Mã Khôi Phục Nhanh!');
+        }
+
+        function restoreFromCode() {
+            const raw = document.getElementById('recovery-code-box').value.trim();
+            if (!raw.startsWith('DAICUONGHSR_V4::')) {
+                showToast('Mã khôi phục không hợp lệ!');
+                return;
+            }
+            try {
+                const jsonStr = decodeURIComponent(escape(atob(raw.replace('DAICUONGHSR_V4::', ''))));
+                const data = JSON.parse(jsonStr);
+                appState = { ...appState, ...data };
+                saveAppState();
+                showToast('Khôi phục dữ liệu thành công!');
+            } catch (e) {
+                showToast('Lỗi giải mã khôi phục!');
+            }
+        }
+
+        /* -------------------- 10. KATEX AUTO-RENDER & BOOTSTRAP -------------------- */
+        function renderMathInPage() {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        window.onload = function() {
+            loadAppState();
+            updateVNClock();
+            renderPhysicsQuiz();
+            renderFlashcard();
+            renderMathQuiz();
+            renderMathFlashcard();
+            loadCodingProblem();
+            renderCodeQuiz();
+            renderCodeFlashcard();
+            renderHardPhysicsEssayList();
+            updateFurboboHubHUD();
+            setTimeout(renderMathInPage, 250);
+        };
+
+        /* ==================== 11. FURBOBOPHYSICCOM HUB & HARD PROGRESS SUPPLEMENT ==================== */
+        const hardPhysicsEssayProblems = [
+            {
+                id: 'hard_phys_1',
+                title: 'Bài 1 (Vận Dụng Cao): Ròng Rọc Có Khối Lượng & Hai Vật Nối Dây',
+                prompt: 'Một ròng rọc dạng đĩa tròn đặc đồng chất khối lượng $M = 2{,}0\\text{ kg}$, bán kính $R = 0{,}10\\text{ m}$ quay không ma sát quanh trục ngang cố định. Dây nhẹ không giãn vắt qua ròng rọc nối hai vật $m_1 = 3{,}0\\text{ kg}$ và $m_2 = 1{,}0\\text{ kg}$. Lấy $g = 9{,}8\\text{ m/s}^2$. Tính gia tốc góc $\\alpha$ của ròng rọc (đơn vị $\\text{rad/s}^2$, làm tròn 1 chữ số thập phân).',
+                hint: 'Áp dụng $\\alpha = \\frac{(m_1 - m_2)g}{(m_1 + m_2 + \\frac{1}{2}M)R}$ với $I = \\frac{1}{2}MR^2 = 0{,}01\\text{ kg}\\cdot\\text{m}^2$.',
+                expectedVal: 39.2,
+                tolerance: 0.4,
+                solution: 'Ta có $(m_1 - m_2)g = (3 - 1)\\cdot 9{,}8 = 19{,}6\\text{ N}$. Khối lượng quy đổi $m_1 + m_2 + \\frac{1}{2}M = 3 + 1 + 1 = 5{,}0\\text{ kg} \\Rightarrow a = \\frac{19{,}6}{5{,}0} = 3{,}92\\text{ m/s}^2 \\Rightarrow \\alpha = \\frac{a}{R} = 39{,}2\\text{ rad/s}^2$.'
+            },
+            {
+                id: 'hard_phys_2',
+                title: 'Bài 2 (Vận Dụng Cao): Va Chạm Mềm Quay Trên Đĩa Tròn',
+                prompt: 'Một đĩa tròn nằm ngang có mômen quán tính $I_0 = 0{,}40\\text{ kg}\\cdot\\text{m}^2$ đang quay đều với tốc độ góc $\\omega_0 = 10{,}0\\text{ rad/s}$. Thả nhẹ một vật nhỏ khối lượng $m = 0{,}50\\text{ kg}$ rơi thẳng đứng xuống và dính chặt vào đĩa tại điểm cách trục quay $r = 0{,}40\\text{ m}$. Tính tốc độ góc $\\omega$ của hệ sau va chạm ($\text{rad/s}$, làm tròn 2 chữ số thập phân).',
+                hint: 'Bảo toàn mômen động lượng: $I_0 \\omega_0 = (I_0 + mr^2)\\omega$.',
+                expectedVal: 8.33,
+                tolerance: 0.15,
+                solution: 'Mômen quán tính của vật nhỏ sau khi dính vào đĩa là $mr^2 = 0{,}50 \\cdot (0{,}40)^2 = 0{,}08\\text{ kg}\\cdot\\text{m}^2$. Theo định luật bảo toàn mômen động lượng: $\\omega = \\frac{0{,}40 \\cdot 10{,}0}{0{,}40 + 0{,}08} = \\frac{4{,}0}{0{,}48} \\approx 8{,}33\\text{ rad/s}$.'
+            },
+            {
+                id: 'hard_phys_3',
+                title: 'Bài 3 (Vận Dụng Cao): Quả Cầu Đặc Lăn Không Trượt Từ Đỉnh Dốc',
+                prompt: 'Một quả cầu đặc đồng chất khối lượng $M = 1{,}4\\text{ kg}$, bán kính $R = 0{,}05\\text{ m}$ lăn không trượt từ trạng thái nghỉ từ đỉnh một mặt phẳng nghiêng cao $h = 1{,}4\\text{ m}$. Lấy $g = 9{,}8\\text{ m/s}^2$. Tính vận tốc khối tâm $v_{\\text{cm}}$ của quả cầu tại chân dốc ($\text{m/s}$, làm tròn 2 chữ số thập phân).',
+                hint: 'Bảo toàn cơ năng: $Mgh = \\frac{1}{2}Mv_{\\text{cm}}^2 + \\frac{1}{2}\\left(\\frac{2}{5}MR^2\\right)\\left(\\frac{v_{\\text{cm}}}{R}\\right)^2 = \\frac{7}{10}Mv_{\\text{cm}}^2$.',
+                expectedVal: 4.43,
+                tolerance: 0.12,
+                solution: 'Từ $Mgh = \\frac{7}{10}Mv_{\\text{cm}}^2 \\Rightarrow v_{\\text{cm}} = \\sqrt{\\frac{10}{7}gh} = \\sqrt{\\frac{10}{7}\\cdot 9{,}8 \\cdot 1{,}4} = \\sqrt{19{,}6} \\approx 4{,}43\\text{ m/s}$.'
+            },
+            {
+                id: 'hard_phys_4',
+                title: 'Bài 4 (Vận Dụng Cao): Mômen Quán Tính Hệ Thanh & Hai Khối Lệch Tâm',
+                prompt: 'Một thanh mảnh nhẹ chiều dài $L = 2{,}0\\text{ m}$ gắn hai chất điểm cùng khối lượng $m = 1{,}5\\text{ kg}$ ở một đầu thanh và ở tâm thanh. Tính mômen quán tính của hệ đối với trục vuông góc với thanh đi qua điểm cách đầu TRỐNG một đoạn $L/4$ (đơn vị $\\text{kg}\\cdot\\text{m}^2$, làm tròn 2 chữ số thập phân).',
+                hint: 'Khoảng cách từ trục đến vật ở tâm là $L/4$ và đến vật ở đầu còn lại là $3L/4$: $I = \\frac{5}{8}mL^2$.',
+                expectedVal: 3.75,
+                tolerance: 0.1,
+                solution: 'Áp dụng $I = m(L/4)^2 + m(3L/4)^2 = \\frac{10}{16}mL^2 = \\frac{5}{8}mL^2 = \\frac{5}{8}\\cdot 1{,}5 \\cdot 2{,}0^2 = 3{,}75\\text{ kg}\\cdot\\text{m}^2$.'
+            },
+            {
+                id: 'hard_phys_5',
+                title: 'Bài 5 (Vận Dụng Cao): Công Suất Tức Thời Của Mômen Lực Không Đổi',
+                prompt: 'Một bánh đà có mômen quán tính $I = 2{,}5\\text{ kg}\\cdot\\text{m}^2$ ban đầu đứng yên, chịu tác dụng của mômen lực không đổi $\\tau = 10\\text{ N}\\cdot\\text{m}$. Tính công suất tức thời $P = \\tau\\omega$ của mômen lực tại thời điểm $t = 3{,}0\\text{ s}$ (đơn vị $\\text{W}$).',
+                hint: 'Tìm $\\alpha = \\tau / I$, sau đó tính $\\omega = \\alpha t$ và $P = \\tau\\omega$.',
+                expectedVal: 120,
+                tolerance: 1.0,
+                solution: 'Gia tốc góc $\\alpha = \\frac{\\tau}{I} = \\frac{10}{2{,}5} = 4{,}0\\text{ rad/s}^2$. Tại $t = 3{,}0\\text{ s}$, $\\omega = 4{,}0 \\cdot 3{,}0 = 12{,}0\\text{ rad/s} \\Rightarrow P = \\tau\\omega = 10 \\cdot 12{,}0 = 120\\text{ W}$.'
+            }
+        ];
+
+        function ensureHardProgressState() {
+            const todayStr = new Date().toLocaleDateString('vi-VN');
+            if (typeof appState.hardPhysicsSolvedTotal !== 'number') {
+                appState.hardPhysicsSolvedTotal = 0;
+            }
+            if (typeof appState.hardPhysicsSolvedToday !== 'number' || appState.hardPhysicsStreakDate !== todayStr) {
+                appState.hardPhysicsSolvedToday = 0;
+                appState.hardPhysicsStreakDate = todayStr;
+            }
+            if (!Array.isArray(appState.solvedHardIds)) {
+                appState.solvedHardIds = [];
+            }
+        }
+
+        function recordHardPhysicsSolved(problemId, rewardJades = 60) {
+            ensureHardProgressState();
+            const isFirstTimeForId = !appState.solvedHardIds.includes(problemId);
+            if (isFirstTimeForId) {
+                appState.solvedHardIds.push(problemId);
+            }
+            appState.hardPhysicsSolvedTotal += 1;
+            appState.hardPhysicsSolvedToday += 1;
+            appState.jades += rewardJades;
+            saveAppState();
+            renderHardPhysicsEssayList();
+        }
+
+        function updateFurboboHubHUD() {
+            ensureHardProgressState();
+            const totalHard = appState.hardPhysicsSolvedTotal || 0;
+            const todayHard = appState.hardPhysicsSolvedToday || 0;
+
+            const progressNumEl = document.getElementById('furbobo-progress-num');
+            if (progressNumEl) progressNumEl.textContent = totalHard;
+
+            const inlineTodayEl = document.getElementById('hard-today-inline-count');
+            if (inlineTodayEl) inlineTodayEl.textContent = todayHard;
+
+            // Flame logic: >=1 -> 1 flame, >=3 -> 2 flames, >=5 -> 3 flames
+            const litCount = todayHard >= 5 ? 3 : todayHard >= 3 ? 2 : todayHard >= 1 ? 1 : 0;
+            for (let i = 1; i <= 3; i++) {
+                const flameGroup = document.getElementById(`furbobo-flame-${i}`);
+                if (!flameGroup) continue;
+                const outer = flameGroup.querySelector('.flame-outer');
+                const inner = flameGroup.querySelector('.flame-inner');
+                const isLit = i <= litCount;
+                if (outer) outer.setAttribute('fill', isLit ? '#FF6B4A' : '#4B5563');
+                if (inner) inner.setAttribute('fill', isLit ? '#FFE066' : '#6B7280');
+            }
+        }
+
+        function applySavedFurboboArtwork() {
+            const imgEl = document.getElementById('furbobo-real-artwork');
+            const setupBar = document.getElementById('furbobo-img-setup-bar');
+            if (appState.furboboHubImg && imgEl) {
+                imgEl.src = appState.furboboHubImg;
+                imgEl.classList.remove('hidden');
+                if (setupBar) setupBar.classList.add('hidden');
+            }
+        }
+
+        function openFurboboPhysicsHub() {
+            const landing = document.getElementById('star-rail-landing');
+            const workspace = document.getElementById('main-workspace');
+            const hub = document.getElementById('furbobo-physics-hub');
+            if (landing) landing.classList.add('hidden');
+            if (workspace) workspace.classList.add('hidden');
+            if (hub) hub.classList.remove('hidden');
+            applySavedFurboboArtwork();
+            updateFurboboHubHUD();
+        }
+
+        function optimizeAndStoreFurboboImage(sourceUrl, successMsg) {
+            const tempImg = new Image();
+            tempImg.crossOrigin = 'anonymous';
+            tempImg.onload = function() {
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 1200;
+                    canvas.height = 675;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(tempImg, 0, 0, 1200, 675);
+                    appState.furboboHubImg = canvas.toDataURL('image/jpeg', 0.9);
+                } catch (err) {
+                    appState.furboboHubImg = sourceUrl;
+                }
+                saveAppState();
+                applySavedFurboboArtwork();
+                showToast(successMsg);
+            };
+            tempImg.onerror = function() {
+                appState.furboboHubImg = sourceUrl;
+                saveAppState();
+                applySavedFurboboArtwork();
+                showToast(successMsg);
+            };
+            tempImg.src = sourceUrl;
+        }
+
+        function applyFurboboArtworkUrl() {
+            const input = document.getElementById('furbobo-url-input');
+            const url = input ? input.value.trim() : '';
+            if (!url) {
+                showToast('Vui lòng dán đường link ảnh hợp lệ!');
+                return;
+            }
+            optimizeAndStoreFurboboImage(url, 'Đã đặt link ảnh FurboboPhysiccom làm mặc định!');
+        }
+
+        function handleFurboboArtworkUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                optimizeAndStoreFurboboImage(e.target.result, 'Đã nạp và lưu ảnh FurboboPhysiccom 1:1 làm mặc định!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Allow pasting (Ctrl+V) the FurboboPhysiccom image directly while on the hub screen
+        document.addEventListener('paste', function(event) {
+            const hub = document.getElementById('furbobo-physics-hub');
+            if (!hub || hub.classList.contains('hidden')) return;
+            const items = event.clipboardData?.items || [];
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.indexOf('image') !== -1) {
+                    const blob = items[i].getAsFile();
+                    if (!blob) continue;
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        optimizeAndStoreFurboboImage(e.target.result, 'Đã dán và lưu ảnh FurboboPhysiccom 1:1 làm mặc định!');
+                    };
+                    reader.readAsDataURL(blob);
+                    break;
+                }
+            }
+        });
+
+        function closeFurboboPhysicsHub() {
+            const hub = document.getElementById('furbobo-physics-hub');
+            const workspace = document.getElementById('main-workspace');
+            const landing = document.getElementById('star-rail-landing');
+            if (hub) hub.classList.add('hidden');
+            if (workspace) workspace.classList.add('hidden');
+            if (landing) landing.classList.remove('hidden');
+        }
+
+        function openPhysicsHubSection(sectionKey) {
+            const hub = document.getElementById('furbobo-physics-hub');
+            const landing = document.getElementById('star-rail-landing');
+            const workspace = document.getElementById('main-workspace');
+            if (hub) hub.classList.add('hidden');
+            if (landing) landing.classList.add('hidden');
+            if (workspace) workspace.classList.remove('hidden');
+
+            switchRealm('physics');
+            if (sectionKey === 'revision') {
+                switchTab('tab-phys-quiz');
+                showToast('General Physics Revision: Trắc nghiệm & Tự luận Vật Lý!');
+            } else if (sectionKey === 'simulator') {
+                switchTab('tab-phys-media');
+                showToast('Learning Resources and Simulator: Video & Mô phỏng Vật Lý!');
+            } else if (sectionKey === 'theories') {
+                switchTab('tab-phys-theory');
+                showToast('Theories and Flashcards: Lý thuyết & Flashcard 3D Vật Lý!');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderHardPhysicsEssayList() {
+            const container = document.getElementById('hard-physics-essay-list');
+            if (!container) return;
+            ensureHardProgressState();
+
+            container.innerHTML = hardPhysicsEssayProblems.map(prob => {
+                const isSolved = appState.solvedHardIds.includes(prob.id);
+                return `
+                <div class="bg-slate-950/75 border ${isSolved ? 'border-emerald-400/50' : 'border-amber-300/25'} rounded-2xl p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <h4 class="text-xs sm:text-sm font-extrabold text-amber-200">${prob.title}</h4>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black shrink-0 ${isSolved ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                            ${isSolved ? '✓ Đã hoàn thành' : 'Độ khó cao • +60 Đá'}
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-200 leading-relaxed">${prob.prompt}</p>
+                    <details class="text-[11px] text-amber-200/80">
+                        <summary class="cursor-pointer font-bold hover:text-amber-300">Xem gợi ý công thức</summary>
+                        <div class="mt-1 p-2 rounded-lg bg-slate-900 border border-slate-800">${prob.hint}</div>
+                    </details>
+                    <div class="flex items-center gap-2">
+                        <input id="input-${prob.id}" type="number" step="any" placeholder="Nhập đáp số..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono-code text-white">
+                        <button type="button" onclick="checkHardPhysicsEssay('${prob.id}')" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition shrink-0">
+                            Nộp (+60 Đá)
+                        </button>
+                    </div>
+                    <div id="feedback-${prob.id}" class="${isSolved ? '' : 'hidden'} p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-[11px] text-emerald-200 leading-relaxed">
+                        <strong>Lời giải chuẩn:</strong> ${prob.solution}
+                    </div>
+                </div>`;
+            }).join('');
+            renderMathInPage();
+        }
+
+        function checkHardPhysicsEssay(probId) {
+            const prob = hardPhysicsEssayProblems.find(p => p.id === probId);
+            const inputEl = document.getElementById(`input-${probId}`);
+            const fbEl = document.getElementById(`feedback-${probId}`);
+            if (!prob || !inputEl) return;
+
+            const userVal = parseFloat(inputEl.value);
+            if (isNaN(userVal)) {
+                showToast('Vui lòng nhập giá trị số trước khi nộp bài!');
+                return;
+            }
+
+            if (Math.abs(userVal - prob.expectedVal) <= prob.tolerance) {
+                if (fbEl) fbEl.classList.remove('hidden');
+                recordHardPhysicsSolved(prob.id, 60);
+                showToast(`Chính xác! +60 Đá Ánh Sao & +1 Furbo Progress (Hôm nay: ${appState.hardPhysicsSolvedToday} bài khó)!`);
+            } else {
+                showToast('Chưa chính xác rồi! Hãy mở gợi ý công thức và kiểm tra lại đơn vị nhé.');
+            }
+        }
+
+        // Non-destructive wrapper hooks for existing entry & sync functions
+        const _origEnterSubjectPortal = enterSubjectPortal;
+        enterSubjectPortal = function(subject) {
+            if (subject === 'physics') {
+                openFurboboPhysicsHub();
+                return;
+            }
+            _origEnterSubjectPortal(subject);
+        };
+
+        const _origSyncUIState = syncUIState;
+        syncUIState = function() {
+            _origSyncUIState();
+            applySavedFurboboArtwork();
+            updateFurboboHubHUD();
+        };
+
+        const _origSubmitPhysicsQuiz = submitPhysicsQuiz;
+        submitPhysicsQuiz = function() {
+            const wasSubmitted = quizSubmitted;
+            _origSubmitPhysicsQuiz();
+            if (!wasSubmitted) {
+                physicsQuestions.forEach(q => {
+                    if (q.diff === 'Khó' && userQuizAnswers[q.id] === q.answer) {
+                        // Top up +45 Jade so hard question awards total +60 Jade and increments Furbo Progress
+                        recordHardPhysicsSolved(q.id, 45);
+                    }
+                });
+            }
+        };
+    </script>
+</body>
+</html>
